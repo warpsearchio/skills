@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "warpsearch": {
+      "type": "http",
+      "url": "https://api.warpsearch.io/mcp"
+    }
+  }
+}

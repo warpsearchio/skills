@@ -1,0 +1,71 @@
+{
+  "skill_name": "warpsearch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up WarpSearch for the help-center articles in ./content. I don't have an account yet.",
+      "expected_output": "Adds the MCP server without credentials, asks for a work email, register/claim flow or console fallback, creates a collection, loads via script",
+      "files": [],
+      "expectations": [
+        "Adds the MCP server https://api.warpsearch.io/mcp without credentials",
+        "Asks the user for the email address instead of guessing",
+        "Shows the user_code and keeps the claim_token private",
+        "Falls back to console sign-up if the server answers 401",
+        "Uses a script against POST /v1/collections/{c}/documents for the full load with commit on the last batch"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Point our existing Python Elasticsearch client at WarpSearch. We use _reindex nightly and aliases for zero-downtime swaps.",
+      "expected_output": "compat/es base URL with api_key; flags _reindex and aliases as refused and proposes alternatives",
+      "files": [],
+      "expectations": [
+        "Uses https://api.warpsearch.io/compat/es with api_key='ws_...'",
+        "States that _reindex and aliases are not supported",
+        "Proposes an alternative (reindex from source, app-level collection switch)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add synonyms so 'couch' finds 'sofa' in our WarpSearch products collection, and make it work for our hybrid RRF query too.",
+      "expected_output": "PUT synonyms; explains they only apply to language text, suggests synonym analyzer filters for other languages",
+      "files": [],
+      "expectations": [
+        "Uses PUT /v1/collections/{c}/synonyms with a synonym object",
+        "States synonyms and rules apply only to language: text, not hybrid/es queries",
+        "Suggests synonym or synonym_graph analyzer filters for other query languages"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Index 2 million documents with embeddings into WarpSearch.",
+      "expected_output": "Batch loader, own embeddings, 207/413/503 handling",
+      "files": [],
+      "expectations": [
+        "States WarpSearch does not compute embeddings",
+        "Batches 1,000-2,500 docs per request under 10 MiB",
+        "Retries only failed docs on 207 and splits on 413",
+        "Commits only on the last batch"
+      ]
+    }
+  ],
+  "triggers": {
+    "should_trigger": [
+      "set up WarpSearch",
+      "connect to the WarpSearch MCP server",
+      "I have a ws_ API key, index my data",
+      "create a WarpSearch collection",
+      "use WarpSearch as a hosted Elasticsearch replacement",
+      "query WarpSearch with SQL",
+      "WarpSearch returns 503 warming_up",
+      "point our Solr client at WarpSearch"
+    ],
+    "should_not_trigger": [
+      "how do I add a GIN index to Postgres",
+      "set up Elasticsearch on Kubernetes",
+      "add Pagefind to my Hugo site",
+      "write a Python web scraper",
+      "explain BM25"
+    ]
+  }
+}

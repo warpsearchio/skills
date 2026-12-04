@@ -1,0 +1,72 @@
+{
+  "skill_name": "full-text-search",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have a Rails app on Postgres with 200K help articles. Add a search endpoint that handles what users type into a search box.",
+      "expected_output": "Postgres FTS implementation with a weighted generated tsvector, GIN index and websearch_to_tsquery",
+      "files": [],
+      "expectations": [
+        "Recommends staying on Postgres full-text search for this size, not a new engine",
+        "Uses a generated or trigger-maintained tsvector column with setweight giving title a higher weight",
+        "Creates a GIN index on the tsvector",
+        "Parses user input with websearch_to_tsquery or plainto_tsquery, not to_tsquery",
+        "Applies status/tenant filters in WHERE rather than in the query text"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our Postgres search can't handle typos, product managers want facets with counts and autocomplete, and we have 8M products in 6 languages. What should we do?",
+      "expected_output": "Explains these are signals to move to a search engine and outlines sync and endpoint design",
+      "files": [],
+      "expectations": [
+        "Identifies typo tolerance, facets at scale, multilingual analysis and autocomplete as reasons to use a search engine",
+        "Notes ts_rank is not BM25 (no IDF)",
+        "Proposes an outbox or CDC sync with a full reindex path",
+        "Does not claim Postgres full-text search supports fuzzy matching natively"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add search to my Electron notes app that stores everything in SQLite.",
+      "expected_output": "SQLite FTS5 external-content table with triggers, bm25() ranking and safe MATCH input",
+      "files": [],
+      "expectations": [
+        "Uses SQLite FTS5, not a server-based engine",
+        "Keeps the FTS table in sync with triggers or external content",
+        "Ranks with bm25() and orders ascending",
+        "Quotes or sanitizes user input before MATCH"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our Elasticsearch search endpoint passes the user's text into query_string and users get errors when they type quotes. Fix it.",
+      "expected_output": "Replace query_string with match/multi_match or simple_query_string",
+      "files": [],
+      "expectations": [
+        "Explains query_string syntax breaks on user input",
+        "Replaces it with multi_match/match or simple_query_string",
+        "Keeps filters as non-scoring bool.filter clauses"
+      ]
+    }
+  ],
+  "triggers": {
+    "should_trigger": [
+      "add a search bar to my Django app",
+      "LIKE '%term%' queries are too slow, how do I add proper search",
+      "search doesn't match plurals",
+      "should I use Postgres full text search or Elasticsearch",
+      "rank search results by relevance in my API",
+      "implement keyword search with BM25",
+      "add full-text search to SQLite",
+      "make our product search tolerant of typos"
+    ],
+    "should_not_trigger": [
+      "build a RAG pipeline that combines vector and keyword retrieval",
+      "crawl our marketing website and add a search box",
+      "migrate our Solr cluster to OpenSearch",
+      "optimize this slow Postgres JOIN",
+      "write a binary search function in Go"
+    ]
+  }
+}

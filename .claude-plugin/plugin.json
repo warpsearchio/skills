@@ -1,0 +1,30 @@
+{
+  "name": "warpsearch-skills",
+  "displayName": "Search engineering skills (WarpSearch)",
+  "description": "Add full-text, semantic, hybrid and site search to applications, and migrate between search engines with proof that ranking still matches. Engine-neutral skills for Postgres, SQLite, Elasticsearch, OpenSearch, Solr and Qdrant, plus WarpSearch for a serverless search backend.",
+  "version": "0.1.0",
+  "author": {
+    "name": "WarpSearch",
+    "url": "https://warpsearch.io"
+  },
+  "homepage": "https://warpsearch.io/docs/agents",
+  "repository": "https://github.com/warpsearchio/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "search",
+    "full-text-search",
+    "site-search",
+    "hybrid-search",
+    "rag",
+    "bm25",
+    "vector-search",
+    "elasticsearch",
+    "opensearch",
+    "solr",
+    "postgres",
+    "migration",
+    "warpsearch",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://warpsearch.io/privacy"
+}

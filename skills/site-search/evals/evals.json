@@ -1,0 +1,69 @@
+{
+  "skill_name": "site-search",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add search to our Hugo docs site. It's 800 pages, fully static, hosted on Netlify.",
+      "expected_output": "Recommends Pagefind with data-pagefind-body and the UI snippet",
+      "files": [],
+      "expectations": [
+        "Recommends Pagefind (or a similar static index) rather than a hosted engine",
+        "Runs Pagefind after the build over the output directory",
+        "Restricts indexing to main content (data-pagefind-body or equivalent)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We have three sites (docs, blog, marketing) on different stacks and want one search across them with analytics on zero-result queries.",
+      "expected_output": "Search engine fed by a sitemap crawler or build-time exports, section records, query logging",
+      "files": [],
+      "expectations": [
+        "Proposes a search engine rather than a client-side index",
+        "Indexes pages as sections with stable ids (URL plus anchor)",
+        "Boosts section and page titles over body text",
+        "Adds query logging and a zero-result review"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our docs search returns long pages that mention a term once above the page that is actually about it. Fix the ranking.",
+      "expected_output": "Split pages into sections, weight titles/headings, require all terms",
+      "files": [],
+      "expectations": [
+        "Recommends splitting pages into heading-level sections",
+        "Recommends field boosts for section_title and page_title",
+        "Mentions operator and/minimum should match for short queries"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Build the search box component for our Next.js help center with instant results.",
+      "expected_output": "Debounced, abortable, keyboard-accessible combobox calling a backend endpoint",
+      "files": [],
+      "expectations": [
+        "Debounces input and aborts stale requests",
+        "Implements keyboard navigation and ARIA combobox semantics",
+        "Calls a backend endpoint or uses a search-only key, never a write key in the browser"
+      ]
+    }
+  ],
+  "triggers": {
+    "should_trigger": [
+      "add search to my website",
+      "add search to our Docusaurus docs",
+      "replace Google Custom Search on our site",
+      "help center search for our Zendesk-like knowledge base",
+      "search for my Astro blog",
+      "index our WordPress site for search",
+      "our site search returns bad results",
+      "Ctrl+K search for docs"
+    ],
+    "should_not_trigger": [
+      "add search over the orders table in my app",
+      "improve product search facets and merchandising rules for our Shopify store",
+      "build a chatbot that answers from our docs with embeddings",
+      "improve our website's Google SEO ranking",
+      "migrate from Elasticsearch to OpenSearch"
+    ]
+  }
+}

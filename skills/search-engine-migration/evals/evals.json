@@ -1,0 +1,70 @@
+{
+  "skill_name": "search-engine-migration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're moving from Elasticsearch 7.17 to OpenSearch 2.19. How do we make sure search results don't get worse?",
+      "expected_output": "Inventory, translation, count checks, query replay with overlap/RBO/nDCG, shadow traffic, gated cutover",
+      "files": [],
+      "expectations": [
+        "Starts with an inventory of used features from real query logs",
+        "Replays a stratified sample of real queries against both engines",
+        "Measures overlap@k or RBO and nDCG on judged queries",
+        "Defines gates before cutover and a rollback via feature flag with dual writes"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a script that compares top-10 results between our Solr core and the new Elasticsearch index for 1,000 logged queries.",
+      "expected_output": "Parity harness with adapters, RBO/overlap metrics and a worst-queries report",
+      "files": [],
+      "expectations": [
+        "Uses the same filters and the real production query shape for both engines",
+        "Computes overlap@10 and RBO per query",
+        "Reports the worst queries for inspection",
+        "Reads credentials from environment variables"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Solr /select handler has defType=edismax, qf, mm=2<-1 5<80%, pf and bq in solrconfig.xml. Translate this to Elasticsearch.",
+      "expected_output": "multi_match with fields^boost, minimum_should_match, match_phrase should clauses, function_score/should for bq",
+      "files": [],
+      "expectations": [
+        "Reads handler defaults from solrconfig.xml",
+        "Maps qf to multi_match fields with boosts and mm to minimum_should_match",
+        "Maps pf to match_phrase should clauses with slop",
+        "Maps bq to a boosted should clause or function_score"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We're replacing Algolia with a self-hosted engine. The overlap with Algolia's results is only 40%. Is the migration failing?",
+      "expected_output": "Low overlap is expected; judge with nDCG on graded queries",
+      "files": [],
+      "expectations": [
+        "Explains Algolia's tie-breaking ranking differs from BM25 so overlap is expected to be low",
+        "Recommends judging with graded relevance (nDCG) rather than targeting overlap"
+      ]
+    }
+  ],
+  "triggers": {
+    "should_trigger": [
+      "migrate from Elasticsearch to OpenSearch",
+      "move off Solr",
+      "replace Algolia with Meilisearch",
+      "leave Elastic Cloud",
+      "verify ranking after a search migration",
+      "compare search results between two engines",
+      "plan a search engine cutover with rollback",
+      "translate eDisMax to Elasticsearch DSL"
+    ],
+    "should_not_trigger": [
+      "add search to a new app",
+      "migrate our Postgres database to MySQL",
+      "tune BM25 field boosts in our current Elasticsearch",
+      "upgrade React from 17 to 18",
+      "add hybrid search to Qdrant"
+    ]
+  }
+}

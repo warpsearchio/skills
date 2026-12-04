@@ -1,0 +1,11 @@
+{
+  "name": "warpsearch",
+  "version": "0.1.0",
+  "description": "Search engineering skills plus the WarpSearch MCP server: add full-text, vector, hybrid and site search to apps, and migrate between search engines with ranking parity checks.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "warpsearch": {
+      "httpUrl": "https://api.warpsearch.io/mcp"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "skill_name": "hybrid-search",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our RAG retrieval uses only embeddings in Elasticsearch 8.17 and misses exact error codes like ERR_CONN_RESET. Add keyword search and combine them.",
+      "expected_output": "retriever.rrf with standard and knn retrievers, filters in both, license note",
+      "files": [],
+      "expectations": [
+        "Uses the retriever.rrf syntax with standard and knn retrievers",
+        "Does not use sub_searches, rank.rrf window_size, or script_score over match_all",
+        "Puts the same filters in both retrievers",
+        "Mentions license tier or app-side RRF fallback"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Implement hybrid search in OpenSearch 2.19 for our product catalog.",
+      "expected_output": "hybrid query + search pipeline with score-ranker-processor or normalization-processor",
+      "files": [],
+      "expectations": [
+        "Creates a search pipeline with score-ranker-processor (rrf) or normalization-processor",
+        "Uses a top-level hybrid query with a text sub-query and a knn sub-query",
+        "Passes the pipeline via search_pipeline or a default pipeline"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We use Postgres with pgvector. Combine tsvector keyword search with vector similarity in one SQL query.",
+      "expected_output": "Two CTEs ranked with row_number, fused with RRF via FULL OUTER JOIN",
+      "files": [],
+      "expectations": [
+        "Uses separate keyword and vector CTEs each with a LIMIT",
+        "Fuses with 1/(k+rank) and k around 60",
+        "Handles documents found by only one side (FULL OUTER JOIN or UNION)",
+        "Mentions the filtered HNSW problem (ef_search / iterative_scan)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Should we use RRF or a weighted sum of BM25 and cosine scores? How do we know hybrid search actually helped?",
+      "expected_output": "RRF by default; linear only with judgments; evaluate nDCG@10 and recall on a judged set",
+      "files": [],
+      "expectations": [
+        "Recommends RRF as the default",
+        "Explains raw score sums are on different scales",
+        "Proposes a judged query set and nDCG/recall comparison of BM25, vector and hybrid"
+      ]
+    }
+  ],
+  "triggers": {
+    "should_trigger": [
+      "combine keyword and semantic search",
+      "vector search misses exact product codes",
+      "implement RRF fusion",
+      "improve RAG retrieval quality",
+      "add semantic search alongside BM25",
+      "hybrid search in Elasticsearch",
+      "OpenSearch hybrid query with normalization",
+      "pgvector plus full text search ranking"
+    ],
+    "should_not_trigger": [
+      "add a basic search bar over a SQLite table",
+      "crawl our docs site into a search index",
+      "fine-tune an embedding model",
+      "migrate from Algolia to Typesense",
+      "set up a vector database backup"
+    ]
+  }
+}
