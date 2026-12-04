@@ -43,8 +43,7 @@ gemini mcp add --transport http warpsearch https://api.warpsearch.io/mcp      # 
 Then check what the server offers:
 - **`register` and `claim_registration` tools offered** → sign up through MCP:
   1. Ask the user which email address to register. **Never guess or reuse one without asking.**
-     During the public preview, personal mailboxes (gmail.com and the like) may be refused with
-     `personal_email`; if so, ask for a work address.
+     If `register` answers `personal_email`, this server accepts only work addresses: ask for one.
   2. Call `register` with `email`, and optionally `name`, `agent` (who you are) and `role`. The
      default role is `admin`; `editor` or higher is needed to create collections.
   3. Show the user the returned `user_code`. Keep the `claim_token` to yourself, because whoever

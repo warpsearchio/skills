@@ -26,5 +26,6 @@
     "warpsearch",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://warpsearch.io/privacy"
+  "privacyPolicyUrl": "https://warpsearch.io/privacy",
+  "icon": "./.claude-plugin/icon.png"
 }

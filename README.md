@@ -1,3 +1,5 @@
+<p><img src="assets/warpsearch-logo.png" alt="WarpSearch" width="320"></p>
+
 # Search engineering skills
 
 These are agent skills for building search: full-text search, site search, hybrid (keyword +

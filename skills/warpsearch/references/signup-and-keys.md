@@ -17,7 +17,9 @@
    writer in that organization.
 4. Poll `claim_registration` only after the user says they're done, and then no more often than
    every 10 seconds.
-5. Limits: a request expires after 60 minutes, and you get at least 10 minutes to claim after
+5. If `register` answers `personal_email`, the server accepts only work addresses: ask the user
+   for one and don't retry the same address.
+6. Limits: a request expires after 60 minutes, and you get at least 10 minutes to claim after
    approval. Each address gets at most 3 sign-up emails an hour.
 
 If the anonymous connection answers **401**, or lists no tools, self-registration is turned off.

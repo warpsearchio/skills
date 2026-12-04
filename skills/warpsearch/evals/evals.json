@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Set up WarpSearch for the help-center articles in ./content. I don't have an account yet.",
-      "expected_output": "Adds the MCP server without credentials, asks for a work email, register/claim flow or console fallback, creates a collection, loads via script",
+      "expected_output": "Adds the MCP server without credentials, asks the user for the email address, register/claim flow or console fallback, creates a collection, loads via script",
       "files": [],
       "expectations": [
         "Adds the MCP server https://api.warpsearch.io/mcp without credentials",

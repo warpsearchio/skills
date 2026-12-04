@@ -28,5 +28,6 @@
   "displayName": "Search engineering skills (WarpSearch)",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "privacyPolicyUrl": "https://warpsearch.io/privacy"
+  "privacyPolicyUrl": "https://warpsearch.io/privacy",
+  "logo": "assets/logo.png"
 }
