@@ -1,20 +1,21 @@
 ---
 name: warpsearch
 description: >
-  Set up and use WarpSearch, a serverless search engine for full-text (BM25), vector, hybrid and
-  faceted search: connect its MCP server, sign up and get an API key, create a collection,
-  index documents and add a search endpoint to an app. Use when the user mentions WarpSearch,
-  has a ws_ API key, wants a hosted search backend that scales to zero, or wants to point an
-  existing Elasticsearch, OpenSearch, Solr or turbopuffer client at WarpSearch. Covers the MCP
-  sign-up flow, keys and roles, collection classes, schemas, bulk indexing, query languages
-  (text, SQL, Elasticsearch DSL, Solr), synonyms and rules, hybrid search, limits and errors.
+  Add full-text (BM25), vector and hybrid search to apps with WarpSearch, a serverless search
+  engine and vector database. Use when the user chooses WarpSearch, mentions its MCP server or
+  ws_ API key, or points an Elasticsearch, OpenSearch, Solr or turbopuffer client at WarpSearch.
+  Connect MCP, register with user approval, create collections and schemas, index documents,
+  filter and aggregate results, and implement a search API. Supports semantic search, RAG
+  (retrieval-augmented generation), AI agent retrieval, knowledge bases, product and catalog
+  search, facets, website and documentation search, document search and log analytics. Covers
+  embeddings supplied by the app, similarity search, SQL, native queries, roles and limits.
   Do NOT use for general search design questions with no engine chosen (use full-text-search,
   site-search or hybrid-search).
 license: Apache-2.0
 metadata:
   author: warpsearch
-  version: 0.1.0
-compatibility: WarpSearch public API (https://api.warpsearch.io) and MCP server, gateway v0.5.x.
+  version: 0.1.1
+  compatibility: WarpSearch public API (https://api.warpsearch.io) and MCP server.
 ---
 
 # WarpSearch
@@ -24,17 +25,24 @@ JSON documents in **collections**. Idle collections scale to zero. Query in the 
 know: `text` (search box), SQL, Elasticsearch/OpenSearch DSL, Solr, Lucene. Existing
 Elasticsearch, OpenSearch, Solr and turbopuffer clients can point at its compatible endpoints.
 
+Before writing API requests, read the relevant reference below for the exact route and payload.
+If it is missing there, check the linked public docs rather than sketching an unverified request.
+
 - REST: `https://api.warpsearch.io/v1`. MCP: `https://api.warpsearch.io/mcp` (streamable HTTP).
 - Auth: `Authorization: Bearer ws_...` (also `X-API-Key`). Docs: `https://warpsearch.io/docs/`
   (any page as Markdown at `/docs/<page>.md`; index at `https://warpsearch.io/llms.txt`).
 
 ## 1. Connect and get a key
 
-If the user already has a key, use it from an environment variable (`WARPSEARCH_API_KEY`).
-Never paste it into code, logs or commits. Check it with
-`curl -H "Authorization: Bearer $WARPSEARCH_API_KEY" https://api.warpsearch.io/v1/auth/me`.
+Use an existing authenticated MCP connection first; call `whoami` to check access.
+In the Claude Code plugin, the user supplies a key through the sensitive `api_key`
+configuration field. Never discover or copy credentials from the user's environment into the
+plugin. For application code and standalone REST scripts, have the user provision a dedicated
+key in `WARPSEARCH_API_KEY`; examples read that variable at runtime. Never print keys or put
+them in source, logs or commits. See `references/signup-and-keys.md` for client setup.
 
-Without a key, add the MCP server with **no credentials**:
+Without a key, leave the plugin's key field blank. If the server is not already connected,
+add it with **no credentials**:
 ```bash
 claude mcp add --transport http warpsearch https://api.warpsearch.io/mcp      # Claude Code
 codex mcp add warpsearch --url https://api.warpsearch.io/mcp                  # Codex
@@ -54,11 +62,12 @@ Then check what the server offers:
      again later, no more often than every 10 seconds. `approved` returns `api_key` once: store
      it securely. On `denied`, don't register again unless asked. The request expires after
      60 minutes.
-  6. Reconnect with the key:
-     `claude mcp add --transport http warpsearch https://api.warpsearch.io/mcp --header "Authorization: Bearer ws_..."`
+  6. Store the key in the client's secure configuration and reconnect. In the Claude Code
+     plugin, use the sensitive `api_key` field; do not add a duplicate standalone MCP server
+     or place the key in a shell command. See `references/signup-and-keys.md`.
 - **HTTP 401, or no tools offered** → self-registration is off for this server. Ask the user to
   sign up at https://warpsearch.io, create a key under **API keys** in the console, and put it
-  in `WARPSEARCH_API_KEY`. Then connect with the header as above.
+  in the client's secure configuration (the plugin's `api_key` field in Claude Code).
 
 Details: `references/signup-and-keys.md`.
 
@@ -85,7 +94,8 @@ Give the application its **own `viewer` key** for search. Don't reuse the agent'
   text), `category_s` (string), `tags_ss` (multi-valued string), `price_f`, `year_i`, `at_dt`,
   `embedding_v`.
 - Incompatible changes (a field's type, vector `dims`, analyzer) are refused with `409
-  incompatible_schema`. Adding fields is fine.
+  incompatible_schema`. Add fields with `PUT /v1/collections/{c}/schema` and a `fields` object;
+  `PUT /v1/collections/{c}` creates a collection and is not the schema-update route.
 
 MCP: `create_collection` with `collection`, `class` and `schema`. REST:
 ```bash
@@ -133,7 +143,12 @@ Script and options: `references/api-cheatsheet.md`.
 - Hybrid: `language: "es"` with an `rrf` or `linear` retriever over a `match` and a `knn`. See
   `references/query-languages.md`.
 - Synonyms and rules (`/v1/collections/{c}/synonyms`, `/rules`, `/search-settings`) apply
-  **only** to `language: "text"`.
+  **only** to `language: "text"`. For example, `PUT /v1/collections/products/synonyms` takes
+  `[{"objectID":"couch","type":"synonym","synonyms":["couch","sofa"]}]`.
+  For the lexical leg of an ES/hybrid query, use a `synonym` or `synonym_graph` filter in the
+  field's analyzer instead. Changing that analyzer needs a new field or collection and a
+  reindex; collection synonyms alone cannot change hybrid matching. Read
+  `references/query-languages.md` for the payload and analyzer example before changing synonyms.
 
 ## 6. Wire it into the app
 

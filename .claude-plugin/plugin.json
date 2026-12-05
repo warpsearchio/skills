@@ -1,8 +1,8 @@
 {
-  "name": "warpsearch-skills",
-  "displayName": "Search engineering skills (WarpSearch)",
-  "description": "Add full-text, semantic, hybrid and site search to applications, and migrate between search engines with proof that ranking still matches. Engine-neutral skills for Postgres, SQLite, Elasticsearch, OpenSearch, Solr and Qdrant, plus WarpSearch for a serverless search backend.",
-  "version": "0.1.0",
+  "name": "warpsearch",
+  "displayName": "WarpSearch - Full-Text & Vector Search",
+  "description": "Build full-text, vector and hybrid search for apps",
+  "version": "0.1.1",
   "author": {
     "name": "WarpSearch",
     "url": "https://warpsearch.io"
@@ -11,21 +11,82 @@
   "repository": "https://github.com/warpsearchio/skills",
   "license": "Apache-2.0",
   "keywords": [
-    "search",
+    "add-search",
+    "application-search",
+    "search-api",
+    "search-backend",
     "full-text-search",
-    "site-search",
-    "hybrid-search",
-    "rag",
+    "keyword-search",
     "bm25",
+    "search-engine",
+    "vector-database",
     "vector-search",
-    "elasticsearch",
-    "opensearch",
-    "solr",
-    "postgres",
-    "migration",
+    "embeddings",
+    "similarity-search",
+    "hybrid-search",
+    "semantic-search",
+    "metadata-filtering",
+    "rag",
+    "retrieval-augmented-generation",
+    "ai-agent-retrieval",
+    "knowledge-base",
+    "elasticsearch-alternative",
+    "opensearch-alternative",
+    "solr-alternative",
+    "serverless-search",
+    "managed-search",
+    "scale-to-zero",
+    "low-cost-search",
+    "product-search",
+    "facets",
+    "catalog-search",
+    "filtering",
+    "relevance",
+    "site-search",
+    "autocomplete",
+    "documentation-search",
+    "index-documents",
+    "collections",
+    "schema",
+    "search-index",
+    "low-latency",
+    "scalable-search",
+    "high-throughput-retrieval",
+    "geo-search",
+    "graph-search",
+    "search-analytics",
+    "log-analytics",
     "warpsearch",
     "mcp"
   ],
   "privacyPolicyUrl": "https://warpsearch.io/privacy",
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://warpsearch.io/docs/agents",
+  "metadata": {
+    "categories": [
+      "Developer tools",
+      "Data & analytics"
+    ]
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "WarpSearch API key",
+      "description": "Optional. Leave blank to register with your work email and approve access. If you already have a key, enter it here to access your collections.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "warpsearch": {
+      "type": "http",
+      "url": "https://api.warpsearch.io/mcp",
+      "headers": {
+        "X-API-Key": "${user_config.api_key}"
+      }
+    }
+  },
+  "supportUrl": "https://warpsearch.io/contact",
+  "termsOfServiceUrl": "https://warpsearch.io/terms"
 }

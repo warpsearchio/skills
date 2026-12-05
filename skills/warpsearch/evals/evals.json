@@ -31,7 +31,7 @@
       "expected_output": "PUT synonyms; explains they only apply to language text, suggests synonym analyzer filters for other languages",
       "files": [],
       "expectations": [
-        "Uses PUT /v1/collections/{c}/synonyms with a synonym object",
+        "Uses PUT /v1/collections/{c}/synonyms with an array of objects containing objectID, type: synonym and synonyms, or the documented objects wrapper; does not invent equivalent/terms fields",
         "States synonyms and rules apply only to language: text, not hybrid/es queries",
         "Suggests synonym or synonym_graph analyzer filters for other query languages"
       ]

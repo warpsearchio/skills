@@ -6,36 +6,14 @@
     "url": "https://warpsearch.io"
   },
   "metadata": {
-    "description": "Add full-text, semantic, hybrid and site search to applications, and migrate between search engines with proof that ranking still matches. Engine-neutral skills for Postgres, SQLite, Elasticsearch, OpenSearch, Solr and Qdrant, plus WarpSearch for a serverless search backend.",
-    "version": "0.1.0"
+    "description": "Build full-text, vector and hybrid search for apps",
+    "version": "0.1.1"
   },
   "plugins": [
     {
-      "name": "search-engineering",
-      "source": "./",
-      "strict": false,
-      "description": "Add search to an app or website, combine keyword and vector retrieval, and migrate between search engines without ranking regressions. Works with Postgres, SQLite, Elasticsearch, OpenSearch, Solr, Qdrant and hosted engines.",
-      "skills": [
-        "./skills/full-text-search",
-        "./skills/site-search",
-        "./skills/hybrid-search",
-        "./skills/search-engine-migration"
-      ]
-    },
-    {
       "name": "warpsearch",
       "source": "./",
-      "strict": false,
-      "description": "Add full-text, semantic, hybrid and faceted search to applications with a serverless search backend: sign up from the agent, create a collection, index your data and build the search endpoint, without managing clusters. Includes the WarpSearch MCP server.",
-      "skills": [
-        "./skills/warpsearch"
-      ],
-      "mcpServers": {
-        "warpsearch": {
-          "type": "http",
-          "url": "https://api.warpsearch.io/mcp"
-        }
-      }
+      "description": "Build full-text, vector and hybrid search for apps"
     }
   ]
 }

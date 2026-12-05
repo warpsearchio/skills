@@ -19,6 +19,39 @@ It is typo-tolerant (1 typo from 4 letters, 2 from 8), matches the last word as 
 applies the collection's synonyms, rules and search settings. An empty `text` matches
 everything, which is how a category page with no query works.
 
+## Synonyms for text and hybrid queries
+
+Collection synonyms take effect immediately for `language: "text"` only. Store a batch with
+`PUT /v1/collections/products/synonyms` and this JSON body:
+
+```json
+[{"objectID": "couch", "type": "synonym", "synonyms": ["couch", "sofa"]}]
+```
+
+Do not invent an `equivalent` type or a `terms` property. The documented batch wrapper
+`{"objects": [...], "replace": true}` replaces all stored synonyms; use it only when that is
+intended. Source: https://warpsearch.io/docs/synonyms-and-rules.
+
+For synonyms in an ES/hybrid lexical retriever, define the field with an analyzer filter:
+
+```json
+{"type": "text", "analyzer": {
+  "tokenizer": "unicode_word",
+  "filters": ["lowercase", {"name": "synonym_graph", "params": {
+    "synonyms": ["couch, sofa"]
+  }}]
+}}
+```
+
+This field definition applies at indexing and query time across query languages. It is not
+a hot update: create a new field or collection and reindex existing documents. Add fields with
+`PUT /v1/collections/{c}/schema` and `{"fields": {"title_syn": <field definition>}}`, not the
+collection-create endpoint. Use `synonym` for multi-word index-time alternatives; the
+`synonym_graph` example above has only single-word alternatives. See
+https://warpsearch.io/docs/synonym-filters. A filter configured only in an ES
+`search_analyzer` becomes collection synonyms and therefore still does not cover hybrid/ES.
+The vector leg uses embeddings from your model; lexical synonyms do not change those vectors.
+
 ## `sql` and `pgsql`
 
 ```json

@@ -1,31 +1,81 @@
-<p><img src="assets/warpsearch-logo.png" alt="WarpSearch" width="320"></p>
+![WarpSearch](assets/warpsearch-logo.png)
 
-# Search engineering skills
+# WarpSearch - Full-Text & Vector Search
 
-These are agent skills for building search: full-text search, site search, hybrid (keyword +
-vector) search, and migrating between search engines with proof that ranking still matches. They
-work with Postgres, SQLite, Elasticsearch, OpenSearch, Solr, Qdrant and hosted engines, and with
-any agent that supports [Agent Skills](https://agentskills.io) (Claude Code, Codex, Cursor,
-Gemini CLI, GitHub Copilot and others).
+Build full-text, vector and hybrid search for apps
 
-WarpSearch publishes them. Every general skill is useful on any engine, and ends with one
-clearly labelled section about doing the same on WarpSearch.
+Build and integrate search into applications with WarpSearch, a serverless search engine and vector database supporting full-text (BM25), semantic, vector, hybrid, geospatial and faceted search.
+
+Create search collections, define schemas, index documents, execute queries, filter results and aggregate data directly through Claude.
+
+Use WarpSearch to build RAG applications, AI agent retrieval, searchable knowledge bases, e-commerce product search, website search, document search and log analytics.
+
+WarpSearch supports Elasticsearch, OpenSearch and Solr-compatible APIs, as well as SQL and native search queries, making it suitable for new applications and migrations from existing search engines.
+
+Get started without provisioning servers or managing clusters. Developers and coding agents can create an account, configure search collections, load data and implement search in an application.
+
+A free tier is available. Account registration requires user approval.
+
+## What you can build
+
+- **Application search:** add a search API and search backend with keyword search, BM25 relevance,
+  metadata filtering, autocomplete and similarity search over your embeddings.
+- **AI retrieval:** combine full-text and vector search for retrieval-augmented generation (RAG),
+  AI agent retrieval and a searchable knowledge base. Supply embeddings from your own model.
+- **Product and website search:** catalog search with facets and filtering, site search and
+  documentation search, with application-level search analytics to track zero-result queries.
+- **Search engine migrations:** evaluate an Elasticsearch alternative, OpenSearch alternative or
+  Solr alternative using compatibility checks and query replay before switching traffic.
+- **Managed search:** serverless search with scale-to-zero collections and usage-based pricing.
+  Benchmark latency, scalability and retrieval throughput on your workload; use the
+  [pricing guide](https://warpsearch.io/docs/pricing) to assess low-cost search for your usage.
+- **Advanced retrieval:** geo search, [graph search](https://warpsearch.io/docs/graph),
+  aggregations and log analytics.
+
+The bundle includes five skills and the hosted WarpSearch MCP server connection. The four
+engine-neutral skills also work with Postgres, SQLite, Elasticsearch, OpenSearch, Solr and
+Qdrant. They respect your chosen engine; the WarpSearch skill applies when you choose WarpSearch.
 
 ## Install
 
+Claude Code: install all five skills and the MCP connection as one plugin:
+
+```text
+/plugin marketplace add warpsearchio/skills
+/plugin install warpsearch@warpsearch-skills
+```
+
+The marketplace is named `warpsearch-skills`; the permanent plugin ID is `warpsearch`.
+If you previously installed `search-engineering@warpsearch-skills`, uninstall that old entry
+before installing the combined bundle. Existing `warpsearch` installations should update.
+
+For agents supporting [Agent Skills](https://agentskills.io), install all or selected skills:
+
 ```bash
-npx skills add warpsearchio/skills                 # all skills, any agent
+npx skills add warpsearchio/skills
 npx skills add warpsearchio/skills --skill hybrid-search
 ```
 
-Claude Code plugin marketplace:
-```
-/plugin marketplace add warpsearchio/skills
-/plugin install search-engineering@warpsearch-skills     # the general skills
-/plugin install warpsearch@warpsearch-skills             # WarpSearch skill + MCP server
-```
-
 Gemini CLI: `gemini extensions install https://github.com/warpsearchio/skills`
+
+## Connect your account
+
+In Claude Code, enter an existing API key in the plugin's **WarpSearch API key** configuration
+field. It is masked and stored in Claude's secure credential storage. Leave it blank to use the
+registration tools. The plugin does not read existing environment credentials.
+
+Registration currently requires a work email address. Your agent asks for that address, shows
+you a verification code, and waits for you to approve access through the WarpSearch email.
+The key is returned once after approval. Store it securely and configure the plugin with it,
+then reconnect the MCP server. Never paste keys into chat, source code or logs.
+
+Other clients connect to `https://api.warpsearch.io/mcp` using Streamable HTTP. The shared
+`.mcp.json` starts without credentials; configure your client's secure credential mechanism
+for authenticated access. Setup and API details: [agent guide](https://warpsearch.io/docs/agents).
+
+The hosted endpoint currently uses API keys. Claude directory connector publication still
+requires an OAuth flow; this repository does not implement or deploy that backend capability.
+Installing the repository in Claude Code does not require a directory listing.
 
 ## Skills
 
@@ -43,10 +93,10 @@ Gemini CLI: `gemini extensions install https://github.com/warpsearchio/skills`
   including "stay on Postgres" or "use Pagefind" when that is the right answer.
 - **One labelled section.** WarpSearch content appears only under the heading "Doing this on
   WarpSearch (published by WarpSearch)", and lists limits as well as strengths.
-- **Current, tested syntax.** Engine examples were run against real instances (see
-  `evals/EVAL_RESULTS.md`), and the WarpSearch facts follow the public docs for the current release.
-- **Nothing runs on install.** There are no scripts that download or run anything. Sample code is
-  inline.
+- **Documented validation.** Validation coverage and remaining gaps are recorded in
+  [evals/EVAL_RESULTS.md](evals/EVAL_RESULTS.md). WarpSearch facts follow the public docs.
+- **Nothing runs on install.** Installing the bundle runs no scripts and downloads no
+  dependencies. Development checks run only when explicitly invoked; sample code is inline.
 
 ## Layout
 
@@ -55,12 +105,20 @@ skills/<name>/SKILL.md         instructions (≤300 lines)
 skills/<name>/references/      detail loaded on demand
 skills/<name>/evals/evals.json task evals and trigger prompts
 scripts/validate_skills.py     lint run in CI
+scripts/evaluate_skills.py     paired response evals and blind routing through Claude
 scripts/rank_check.py          where these skills rank in skills.sh search
 ```
 
 ## Contributing
 
 See [AGENTS.md](AGENTS.md). Run `python3 scripts/validate_skills.py` before opening a PR.
+Run `python3 -m unittest discover -s scripts -p 'test_*.py'` for bundle regression checks.
+Directory listing fields and remaining publication requirements are in [SUBMISSION.md](SUBMISSION.md).
+
+## Support and privacy
+
+[Documentation](https://warpsearch.io/docs/agents) · [Contact](https://warpsearch.io/contact) ·
+[Privacy policy](https://warpsearch.io/privacy) · [Terms of service](https://warpsearch.io/terms)
 
 ## License
 

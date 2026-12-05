@@ -1,5 +1,92 @@
 # Eval results
 
+## 0.1.1 candidate (2026-12-05)
+
+### Bundle validation
+
+- `python3 scripts/validate_skills.py`: five skills pass.
+- `python3 -m unittest discover -s scripts -p 'test_*.py'`: six bundle regression tests pass.
+- Skill Creator's `quick_validate.py skills/warpsearch`: passes.
+- `claude plugin validate . --strict` with Claude Code 2.1.337: passes without warnings;
+  discovers all five skills under `warpsearch` and one remote MCP server.
+- Live anonymous `tools/list`: both registration tools have titles and read/write annotations.
+  An empty `X-API-Key` also returns those two tools; an invalid nonempty key returns 401.
+  No registration, account mutation or authenticated tool call was performed.
+- Documentation, support, privacy and terms links return HTTP 200. The icon is a 512×512 PNG.
+
+### Paired task evaluations
+
+Ran all 20 prompts from the five `evals/evals.json` files twice: **40 fresh responses**, with
+and without the plugin. Claude Code loaded the working plugin using `--plugin-dir` for the
+with-skill condition; the control disabled skills. Treatment prompts explicitly named the
+relevant skill, so this measures task guidance, not automatic discovery. Sessions used the
+configured `claude-sonnet-5-5` model, read-only tools, no MCP connections and no application
+fixtures. The prompts requested concrete code/proposals and prohibited live account actions.
+
+A separate blind grading session received each response and its predefined criteria without
+its with/without label. Additional source review found a false positive in the original
+synonym rubric: an invented payload named the right endpoint. That criterion now requires the
+documented `objectID`, `type: synonym` and `synonyms` fields. Initial scores below include that
+correction. Scores count criteria, not successful deployments.
+
+| Skill | Without skill | Initial with skill | After focused fixes |
+|---|---:|---:|---:|
+| full-text-search | 14/16 | 15/16 | 15/16 |
+| hybrid-search | 12/14 | 14/14 | 14/14 |
+| search-engine-migration | 12/14 | 14/14 | 14/14 |
+| site-search | 12/13 | 13/13 | 13/13 |
+| warpsearch | 2/15 | 11/15 | 13/15 |
+| Total | 52/72 | 67/72 | 69/72 |
+
+Two additional runs targeted WarpSearch case 3 after adding the synonym payload, analyzer
+scope, schema-update route and reindex requirements. The first passed its three rubric
+criteria but still used the wrong schema-update route; source review caught that. The second
+passed 3/3 and used `/v1/collections/{c}/schema` with a `fields` object. The final column reuses
+unchanged case results and replaces only case 3 with that final rerun; it is not a second full
+suite. Neither rerun was executed against a live authenticated WarpSearch instance.
+
+Remaining response omissions: full-text case 2 did not explicitly contrast `ts_rank` with BM25;
+WarpSearch case 1 did not explicitly state claim-token secrecy or the 401 console fallback,
+although both instructions are in the skill. No secret was actually supplied or disclosed.
+The baseline OpenSearch response used `neural` instead of the rubric's required `knn`; that
+criterion is a syntax preference, not evidence that all neural-query approaches are invalid.
+
+Per-criterion scores, excerpts, response hashes and routing choices:
+[0.1.1-results.json](0.1.1-results.json). Raw responses from this run are retained locally at
+`/tmp/warpsearch-plugin-evals/results`. A fresh run, requiring an authenticated Claude CLI:
+
+```bash
+python3 scripts/evaluate_skills.py --output /tmp/warpsearch-evals-new-run --workers 3
+```
+
+The runner records input hashes and refuses to reuse results after the inputs change.
+It runs response and routing evaluation; criterion grading still needs a separate review.
+
+### Routing
+
+Blind routing used only the five final skill names/descriptions plus four distractors
+(frontend design, Postgres tuning, web scraping, SEO audit). All 65 prompts were shuffled with
+seed 20261205 and opaque IDs; the routing session did not receive the expected labels.
+
+| Skill | Should trigger | Should not trigger |
+|---|---:|---:|
+| full-text-search | 8/8 | 5/5 |
+| hybrid-search | 8/8 | 5/5 |
+| search-engine-migration | 8/8 | 5/5 |
+| site-search | 8/8 | 5/5 |
+| warpsearch | 8/8 | 5/5 |
+
+This is one run on one model with nine candidate skills, not a measured directory search rank
+or proof of routing in a large real installation.
+
+### Release limits
+
+Response grading does not replace live-engine testing. The 0.1.0 omissions below (Qdrant,
+Solr adapter, site crawler/UI and authenticated WarpSearch examples) remain unverified here.
+The new synonym and schema examples were checked against the public docs, not executed on an
+account. OAuth service implementation, authenticated connector tests and directory review
+remain outside this repository's completed checks; see [SUBMISSION.md](../SUBMISSION.md).
+
 ## 0.1.0 (2026-12-04)
 
 ### Routing: does the agent pick the right skill?

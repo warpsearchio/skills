@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Lint the skills in this repo. Exit 1 on any error. Standard library only."""
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -110,18 +111,25 @@ def check_skill(d: Path):
 
 
 def check_banned():
-    for p in ROOT.rglob("*"):
-        if p.is_dir() or ".git" in p.parts or p.suffix not in {".md", ".json", ".py", ".yml", ".yaml"}:
-            continue
-        if p == Path(__file__).resolve() or p.name == "AGENTS.md":  # AGENTS.md states the rules
-            continue
-        text = p.read_text(errors="ignore")
-        for rx, why in BANNED:
-            if rx.search(text):
-                err(p, f"banned content: {why}")
+    # Prune local tooling/state before traversal, including sandbox mounts.
+    # Filtering rglob results still descends into those directories.
+    excluded = {".git", ".agents", ".codex", ".aws", ".claude", "__pycache__", ".venv", "node_modules"}
+    for directory, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in excluded]
+        for name in files:
+            p = Path(directory) / name
+            if p.suffix not in {".md", ".json", ".py", ".yml", ".yaml"}:
+                continue
+            if p == Path(__file__).resolve() or p.name == "AGENTS.md":
+                continue
+            text = p.read_text(errors="ignore")
+            for rx, why in BANNED:
+                if rx.search(text):
+                    err(p, f"banned content: {why}")
 
 
 def check_manifests(skill_names):
+    manifests = {}
     for m in MANIFESTS:
         p = ROOT / m
         if not p.exists():
@@ -132,15 +140,60 @@ def check_manifests(skill_names):
         except json.JSONDecodeError as e:
             err(p, f"invalid JSON: {e}")
             continue
-        if m.endswith("marketplace.json"):
-            listed = set()
-            for plugin in data.get("plugins", []):
-                for s in plugin.get("skills", []):
-                    if not (ROOT / s / "SKILL.md").exists():
-                        err(p, f"plugin {plugin['name']} lists missing skill {s}")
-                    listed.add(Path(s).name)
-            for s in skill_names - listed:
-                err(p, f"skill {s} is not in any plugin")
+        manifests[m] = data
+
+    plugin = manifests.get(".claude-plugin/plugin.json", {})
+    marketplace = manifests.get(".claude-plugin/marketplace.json", {})
+    plugin_path = ROOT / ".claude-plugin/plugin.json"
+    marketplace_path = ROOT / ".claude-plugin/marketplace.json"
+    version = plugin.get("version")
+    if plugin.get("name") != "warpsearch":
+        err(plugin_path, "permanent plugin name must be warpsearch")
+    if not version:
+        err(plugin_path, "missing version")
+    for name in ("displayName", "description", "license", "privacyPolicyUrl", "icon"):
+        if not plugin.get(name):
+            err(plugin_path, f"missing listing field {name}")
+    icon = (ROOT / plugin.get("icon", "")).resolve()
+    if not icon.is_relative_to(ROOT.resolve()) or not icon.is_file():
+        err(plugin_path, "icon must be a file inside the plugin")
+    for name in (".cursor-plugin/plugin.json", "gemini-extension.json"):
+        if manifests.get(name, {}).get("version") != version:
+            err(ROOT / name, "version must match Claude plugin version")
+    if marketplace.get("metadata", {}).get("version") != version:
+        err(marketplace_path, "version must match Claude plugin version")
+
+    # One root bundle uses default skills/ discovery and .mcp.json. Component
+    # overrides in a marketplace previously caused conflicting manifests.
+    entries = marketplace.get("plugins", [])
+    if len(entries) != 1:
+        err(marketplace_path, "expected one combined root plugin")
+    for entry in entries:
+        if entry.get("name") != plugin.get("name") or entry.get("source") != "./":
+            err(marketplace_path, "entry must reference the root plugin by its permanent name")
+        if entry.get("strict") is False:
+            err(marketplace_path, "root plugin must use the default strict manifest handling")
+        if any(key in entry for key in ("skills", "mcpServers", "commands", "agents", "hooks")):
+            err(marketplace_path, "declare components in the plugin, not the marketplace entry")
+    if plugin.get("skills"):
+        err(plugin_path, "use default skills/ discovery for the combined bundle")
+    if not skill_names:
+        err(plugin_path, "bundle has no skills")
+
+    public_server = manifests.get(".mcp.json", {}).get("mcpServers", {}).get("warpsearch", {})
+    configured_server = plugin.get("mcpServers", {}).get("warpsearch", {})
+    for path, server in ((ROOT / ".mcp.json", public_server), (plugin_path, configured_server)):
+        if server.get("type") != "http" or server.get("url") != "https://api.warpsearch.io/mcp":
+            err(path, "WarpSearch MCP must use the public HTTPS Streamable HTTP endpoint")
+    if public_server.get("headers"):
+        err(ROOT / ".mcp.json", "portable config must preserve anonymous registration")
+    if configured_server.get("headers") != {"X-API-Key": "${user_config.api_key}"}:
+        err(plugin_path, "use only the user-supplied API key; an empty Bearer header breaks registration")
+    key = plugin.get("userConfig", {}).get("api_key", {})
+    if key.get("type") != "string" or key.get("sensitive") is not True:
+        err(plugin_path, "API key must be a sensitive string")
+    if key.get("default") != "" or key.get("required", False):
+        err(plugin_path, "API key must be optional and empty by default for registration")
 
 
 def main():

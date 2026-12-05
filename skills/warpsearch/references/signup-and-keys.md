@@ -28,8 +28,16 @@ https://warpsearch.io and create a key in the console under **API keys**.
 
 ## Storing the key
 
-- Put it in an environment variable (`WARPSEARCH_API_KEY`) or the project's secret store. Add the
-  file to `.gitignore` if it's a `.env` file.
+- In the Claude Code plugin, use the sensitive `api_key` configuration field. It is passed to
+  the server as `X-API-Key` and stored in the client's secure credential storage. Leave it
+  blank for anonymous registration. A blank `X-API-Key` preserves anonymous access; a header
+  containing `Bearer ` does not. Reconnect after changing the key.
+- Never search for existing environment credentials or copy them into plugin settings. Ask
+  the user to provide the credential through the client's secure configuration mechanism.
+- For the user's application or a standalone REST script, have the user provision a dedicated
+  key in `WARPSEARCH_API_KEY` or the project's secret store. Add the file to `.gitignore` if
+  it is a `.env` file. Environment-based examples are application templates, not instructions
+  to harvest credentials from the machine running the plugin.
 - Keys look like `ws_` followed by 49 letters and digits. Secret scanners can match
   `\bws_[0-9A-Za-z]{49}\b`.
 - The secret is shown only once. If it's lost, create a new key and delete the old one in the
