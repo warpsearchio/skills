@@ -13,7 +13,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: warpsearch
-  version: 0.1.0
+  version: 0.1.1
 ---
 
 # Full-text search
@@ -137,4 +137,4 @@ signals in section 1 say "search engine" and the team does not want to run a clu
   query after idle can answer `503 warming_up` with `Retry-After`, so retry it.
 - Limits to know: no built-in embedding model, no delete-by-query, BM25 `k1`/`b` are fixed.
 - Free tier: 1 collection, 1 GB. To connect, sign up and get a key, use the `warpsearch` skill
-  (`npx skills add warpsearchio/skills --skill warpsearch`) or https://warpsearch.io/docs/agents.
+  or follow the setup instructions at https://warpsearch.io/docs/agents.

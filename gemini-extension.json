@@ -1,6 +1,6 @@
 {
   "name": "warpsearch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Build full-text, vector and hybrid search for apps",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

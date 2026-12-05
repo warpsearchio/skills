@@ -35,9 +35,9 @@ https://warpsearch.io and create a key in the console under **API keys**.
 - Never search for existing environment credentials or copy them into plugin settings. Ask
   the user to provide the credential through the client's secure configuration mechanism.
 - For the user's application or a standalone REST script, have the user provision a dedicated
-  key in `WARPSEARCH_API_KEY` or the project's secret store. Add the file to `.gitignore` if
-  it is a `.env` file. Environment-based examples are application templates, not instructions
-  to harvest credentials from the machine running the plugin.
+  key through the project's secret store and configure the HTTP client in their application.
+  The examples accept that client; they do not read machine credentials or populate plugin
+  settings. Never put a real key in an example file.
 - Keys look like `ws_` followed by 49 letters and digits. Secret scanners can match
   `\bws_[0-9A-Za-z]{49}\b`.
 - The secret is shown only once. If it's lost, create a new key and delete the old one in the

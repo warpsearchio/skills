@@ -46,6 +46,7 @@ Claude Code: install all five skills and the MCP connection as one plugin:
 ```
 
 The marketplace is named `warpsearch-skills`; the permanent plugin ID is `warpsearch`.
+The Claude plugin lives in `plugins/warpsearch`; submit that path in the directory portal.
 If you previously installed `search-engineering@warpsearch-skills`, uninstall that old entry
 before installing the combined bundle. Existing `warpsearch` installations should update.
 
@@ -107,11 +108,17 @@ skills/<name>/evals/evals.json task evals and trigger prompts
 scripts/validate_skills.py     lint run in CI
 scripts/evaluate_skills.py     paired response evals and blind routing through Claude
 scripts/rank_check.py          where these skills rank in skills.sh search
+plugins/warpsearch/            Claude distribution: manifest, README, license, icon and skill Markdown
+scripts/build_plugin.py        copy source skills into the Claude distribution
 ```
 
 ## Contributing
 
-See [AGENTS.md](AGENTS.md). Run `python3 scripts/validate_skills.py` before opening a PR.
+See [AGENTS.md](AGENTS.md). Edit skills under `skills/`, then run
+`python3 scripts/build_plugin.py` to refresh the committed Claude distribution.
+Run `python3 scripts/validate_skills.py` before opening a PR; it also rejects stale or
+unexpected files in the distribution. Development tooling, evals and other clients' manifests
+stay outside the submitted plugin folder.
 Run `python3 -m unittest discover -s scripts -p 'test_*.py'` for bundle regression checks.
 Directory listing fields and remaining publication requirements are in [SUBMISSION.md](SUBMISSION.md).
 

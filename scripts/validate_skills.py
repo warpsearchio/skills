@@ -5,6 +5,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from build_plugin import PLUGIN_REL, sync
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
@@ -18,7 +19,8 @@ BANNED = [
     (re.compile(r"\bws_[0-9A-Za-z]{49}\b"), "something that looks like a real API key"),
     (re.compile(r"Co-Authored-By|Generated with|claude\.ai/code", re.I), "AI attribution"),
 ]
-MANIFESTS = [".claude-plugin/marketplace.json", ".claude-plugin/plugin.json",
+PLUGIN_MANIFEST = str(PLUGIN_REL / ".claude-plugin/plugin.json")
+MANIFESTS = [".claude-plugin/marketplace.json", PLUGIN_MANIFEST,
              ".cursor-plugin/plugin.json", ".mcp.json", "gemini-extension.json"]
 
 errors: list[str] = []
@@ -142,9 +144,10 @@ def check_manifests(skill_names):
             continue
         manifests[m] = data
 
-    plugin = manifests.get(".claude-plugin/plugin.json", {})
+    plugin = manifests.get(PLUGIN_MANIFEST, {})
     marketplace = manifests.get(".claude-plugin/marketplace.json", {})
-    plugin_path = ROOT / ".claude-plugin/plugin.json"
+    plugin_root = ROOT / PLUGIN_REL
+    plugin_path = ROOT / PLUGIN_MANIFEST
     marketplace_path = ROOT / ".claude-plugin/marketplace.json"
     version = plugin.get("version")
     if plugin.get("name") != "warpsearch":
@@ -154,8 +157,8 @@ def check_manifests(skill_names):
     for name in ("displayName", "description", "license", "privacyPolicyUrl", "icon"):
         if not plugin.get(name):
             err(plugin_path, f"missing listing field {name}")
-    icon = (ROOT / plugin.get("icon", "")).resolve()
-    if not icon.is_relative_to(ROOT.resolve()) or not icon.is_file():
+    icon = (plugin_root / plugin.get("icon", "")).resolve()
+    if not icon.is_relative_to(plugin_root.resolve()) or not icon.is_file():
         err(plugin_path, "icon must be a file inside the plugin")
     for name in (".cursor-plugin/plugin.json", "gemini-extension.json"):
         if manifests.get(name, {}).get("version") != version:
@@ -163,16 +166,15 @@ def check_manifests(skill_names):
     if marketplace.get("metadata", {}).get("version") != version:
         err(marketplace_path, "version must match Claude plugin version")
 
-    # One root bundle uses default skills/ discovery and .mcp.json. Component
-    # overrides in a marketplace previously caused conflicting manifests.
+    # A dedicated plugin excludes repository tooling and other client manifests.
     entries = marketplace.get("plugins", [])
     if len(entries) != 1:
-        err(marketplace_path, "expected one combined root plugin")
+        err(marketplace_path, "expected one combined plugin")
     for entry in entries:
-        if entry.get("name") != plugin.get("name") or entry.get("source") != "./":
-            err(marketplace_path, "entry must reference the root plugin by its permanent name")
+        if entry.get("name") != plugin.get("name") or entry.get("source") != f"./{PLUGIN_REL}":
+            err(marketplace_path, "entry must reference the dedicated plugin by its permanent name")
         if entry.get("strict") is False:
-            err(marketplace_path, "root plugin must use the default strict manifest handling")
+            err(marketplace_path, "plugin must use the default strict manifest handling")
         if any(key in entry for key in ("skills", "mcpServers", "commands", "agents", "hooks")):
             err(marketplace_path, "declare components in the plugin, not the marketplace entry")
     if plugin.get("skills"):
@@ -202,6 +204,7 @@ def main():
         check_skill(d)
     check_banned()
     check_manifests({d.name for d in dirs})
+    errors.extend(sync(ROOT, check=True))
     if errors:
         print("\n".join(errors))
         print(f"\n{len(errors)} error(s)")

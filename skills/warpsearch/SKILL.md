@@ -14,7 +14,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: warpsearch
-  version: 0.1.1
+  version: 0.1.2
   compatibility: WarpSearch public API (https://api.warpsearch.io) and MCP server.
 ---
 
@@ -37,9 +37,10 @@ If it is missing there, check the linked public docs rather than sketching an un
 Use an existing authenticated MCP connection first; call `whoami` to check access.
 In the Claude Code plugin, the user supplies a key through the sensitive `api_key`
 configuration field. Never discover or copy credentials from the user's environment into the
-plugin. For application code and standalone REST scripts, have the user provision a dedicated
-key in `WARPSEARCH_API_KEY`; examples read that variable at runtime. Never print keys or put
-them in source, logs or commits. See `references/signup-and-keys.md` for client setup.
+plugin. For application code and standalone REST scripts, have the user configure a dedicated
+key through their application's secret store. Examples accept a client configured by the
+caller; they do not discover credentials. Never print keys or put them in source, logs or
+commits. See `references/signup-and-keys.md` for client setup.
 
 Without a key, leave the plugin's key field blank. If the server is not already connected,
 add it with **no credentials**:
@@ -97,13 +98,12 @@ Give the application its **own `viewer` key** for search. Don't reuse the agent'
   incompatible_schema`. Add fields with `PUT /v1/collections/{c}/schema` and a `fields` object;
   `PUT /v1/collections/{c}` creates a collection and is not the schema-update route.
 
-MCP: `create_collection` with `collection`, `class` and `schema`. REST:
-```bash
-curl -X PUT https://api.warpsearch.io/v1/collections/help_center \
-  -H "Authorization: Bearer $WARPSEARCH_API_KEY" -H "Content-Type: application/json" \
-  -d '{"class": "search", "schema": {"fields": {
+MCP: `create_collection` with `collection`, `class` and `schema`. For REST, send this JSON
+body to `PUT /v1/collections/help_center` through the caller's authenticated client:
+```json
+{"class": "search", "schema": {"fields": {
         "title": {"type": "text"}, "body": {"type": "text"}, "category": "string", "updated_at": "date",
-        "embedding": {"type": "vector", "dims": 1024, "metric": "cosine"}}}}'
+        "embedding": {"type": "vector", "dims": 1024, "metric": "cosine"}}}}
 ```
 
 ## 4. Index documents

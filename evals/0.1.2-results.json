@@ -1,0 +1,1548 @@
+{
+  "date": "2026-12-05",
+  "model": "claude-opus-5-5",
+  "method": "40 isolated responses with and without the installed plugin; MCP disabled; blind criterion grading; 65 shuffled routing prompts. Response evaluation, not live-engine execution.",
+  "input_sha256": {
+    "scripts/evaluate_skills.py": "a86853a387e6f75ab96bb7b7357d1042700e9c3e4ba1170609de6efb3168a37c",
+    "plugins/warpsearch/.claude-plugin/icon.png": "d11dc90255e98aeb05dcfe433fb6aa0d8dad598b80c33bfd39a85042bf8da7c7",
+    "plugins/warpsearch/.claude-plugin/plugin.json": "043aef9672eaa18488773ef5e8790a4050a9c57500535949c796f8fd108eeb3f",
+    "plugins/warpsearch/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "plugins/warpsearch/README.md": "9d71802552e3bbf8ee3a513c77cba3c446adca38e18c3ab98fcaab4cc506cd34",
+    "plugins/warpsearch/skills/full-text-search/SKILL.md": "55f5e4220f6ad52267e85666fa7a62fd791be5d672faa2ccdcc48676df059eea",
+    "plugins/warpsearch/skills/full-text-search/references/analyzers.md": "b33a59fa2b3282623284d4569d86c4c368cd857d3085c60e14b2b2652e476aed",
+    "plugins/warpsearch/skills/full-text-search/references/postgres-fts.md": "84296acb8ad825e97a1ebd7607e10f92f6aa65c56e59a9960506bf9e8b3e7b95",
+    "plugins/warpsearch/skills/full-text-search/references/search-engine-sync.md": "866d3dd7a93bbb40b1956b0f6bd3d0adda7dff860e03f030e0d8dc6495d96569",
+    "plugins/warpsearch/skills/full-text-search/references/sqlite-fts5.md": "d351e9af07e237e00e935ad1572dc7cdf68ba151787fc444ce50499dd1ea9b90",
+    "plugins/warpsearch/skills/hybrid-search/SKILL.md": "7f887374273c75755cca6cabbba15497d468d2cee826a600749550bcf5e8bc20",
+    "plugins/warpsearch/skills/hybrid-search/references/elasticsearch.md": "d8b1b611d92262028e0db20f40b812f68629963692047e248b6ee3dba06812a9",
+    "plugins/warpsearch/skills/hybrid-search/references/opensearch.md": "95e79fbcab92ace2daae5a8523b32d2929fd163ffbf5e97167083d97cbcf0517",
+    "plugins/warpsearch/skills/hybrid-search/references/postgres-pgvector.md": "62810029b6bc54183c2e3792c7651e4eebb9c1a9b7321e9e9fd4bb1fd48e1adf",
+    "plugins/warpsearch/skills/hybrid-search/references/qdrant.md": "f4a9fef3330a7ecf2c71dde8b1c83381ae3f212ffaba99310c197ec2f1f35fbe",
+    "plugins/warpsearch/skills/search-engine-migration/SKILL.md": "03567f28535162d9f87e319f94738ca464465941b4384c0bf287e54f5a7864e5",
+    "plugins/warpsearch/skills/search-engine-migration/references/cutover-and-rollback.md": "e5126e063e9228226ae6bd83563c6686dd402d0d228808c7b2ead61d5834055f",
+    "plugins/warpsearch/skills/search-engine-migration/references/mapping-translation.md": "f3c6d2722f47482c7f89281fe4bead789246a6fb8c96eead6924eea3399163f0",
+    "plugins/warpsearch/skills/search-engine-migration/references/parity-harness.md": "5b5de29c5724a1c0a23beb76f3de1e3d6d48ac92ed101685518b3e4e6123b943",
+    "plugins/warpsearch/skills/search-engine-migration/references/solr-notes.md": "14396ad98e861fa643ab4f7d298ce667446b8dba7ac18f6d9ddca3e863f42ff6",
+    "plugins/warpsearch/skills/site-search/SKILL.md": "9bac491cb7d956b5ad014ee80ed8fb66138b45fdc2d7e6a3dc3c20e7451f02ca",
+    "plugins/warpsearch/skills/site-search/references/ingestion.md": "dc7b24cb55cec1535400660e31a1365a2dade01a41e5c4c255fc48c3d9b801e6",
+    "plugins/warpsearch/skills/site-search/references/ranking-and-analytics.md": "fc8516e27f1db839ae4adf6d8ce4b3c03bb2436495c62a3f3d809103bc8014ef",
+    "plugins/warpsearch/skills/site-search/references/ui.md": "66fb61262ee5ea3d0382348cc68fa86ad7762a7a09585d34295be7e5a6c724ce",
+    "plugins/warpsearch/skills/warpsearch/SKILL.md": "142af22e7e73d028edf8516dd684a370500dcdd15063ef6816f154c0cc970e35",
+    "plugins/warpsearch/skills/warpsearch/references/api-cheatsheet.md": "69eafc059477ff16d40895229784cfdd95d394ca1bbe31c925aaa088fe555a10",
+    "plugins/warpsearch/skills/warpsearch/references/compatibility.md": "b1e7e75421efa6e73f00a20cf256500e4c241a80c042d096d3a5e5daaebf238a",
+    "plugins/warpsearch/skills/warpsearch/references/limits-and-pricing.md": "99679e884148cee83a087c572fd73b09b5498705b79dc9d68df8646fcd04ec4b",
+    "plugins/warpsearch/skills/warpsearch/references/query-languages.md": "75753c8d830ea0116377032a75e72c5ef3382121732644bdd6f02314e22e61ae",
+    "plugins/warpsearch/skills/warpsearch/references/signup-and-keys.md": "2b3d786662c1b08f6b9362c96075a9d7ec9ca436bb4e0180f1cec56486195c93",
+    "skills/full-text-search/SKILL.md": "55f5e4220f6ad52267e85666fa7a62fd791be5d672faa2ccdcc48676df059eea",
+    "skills/full-text-search/evals/evals.json": "46e20ea13de394180668a6d0cc53e89443e4c05fb5f22b5ec0e707cd97cbd430",
+    "skills/full-text-search/references/analyzers.md": "b33a59fa2b3282623284d4569d86c4c368cd857d3085c60e14b2b2652e476aed",
+    "skills/full-text-search/references/postgres-fts.md": "84296acb8ad825e97a1ebd7607e10f92f6aa65c56e59a9960506bf9e8b3e7b95",
+    "skills/full-text-search/references/search-engine-sync.md": "866d3dd7a93bbb40b1956b0f6bd3d0adda7dff860e03f030e0d8dc6495d96569",
+    "skills/full-text-search/references/sqlite-fts5.md": "d351e9af07e237e00e935ad1572dc7cdf68ba151787fc444ce50499dd1ea9b90",
+    "skills/hybrid-search/SKILL.md": "7f887374273c75755cca6cabbba15497d468d2cee826a600749550bcf5e8bc20",
+    "skills/hybrid-search/evals/evals.json": "327314c647b16ba63ae4ea6c9b76e5adcc0d5010c006e2f2272bafe30ed5579f",
+    "skills/hybrid-search/references/elasticsearch.md": "d8b1b611d92262028e0db20f40b812f68629963692047e248b6ee3dba06812a9",
+    "skills/hybrid-search/references/opensearch.md": "95e79fbcab92ace2daae5a8523b32d2929fd163ffbf5e97167083d97cbcf0517",
+    "skills/hybrid-search/references/postgres-pgvector.md": "62810029b6bc54183c2e3792c7651e4eebb9c1a9b7321e9e9fd4bb1fd48e1adf",
+    "skills/hybrid-search/references/qdrant.md": "f4a9fef3330a7ecf2c71dde8b1c83381ae3f212ffaba99310c197ec2f1f35fbe",
+    "skills/search-engine-migration/SKILL.md": "03567f28535162d9f87e319f94738ca464465941b4384c0bf287e54f5a7864e5",
+    "skills/search-engine-migration/evals/evals.json": "2773ed95615b7977dc732fadd78b1dfcde2d3d2e127799c01be2bffd4ca085b8",
+    "skills/search-engine-migration/references/cutover-and-rollback.md": "e5126e063e9228226ae6bd83563c6686dd402d0d228808c7b2ead61d5834055f",
+    "skills/search-engine-migration/references/mapping-translation.md": "f3c6d2722f47482c7f89281fe4bead789246a6fb8c96eead6924eea3399163f0",
+    "skills/search-engine-migration/references/parity-harness.md": "5b5de29c5724a1c0a23beb76f3de1e3d6d48ac92ed101685518b3e4e6123b943",
+    "skills/search-engine-migration/references/solr-notes.md": "14396ad98e861fa643ab4f7d298ce667446b8dba7ac18f6d9ddca3e863f42ff6",
+    "skills/site-search/SKILL.md": "9bac491cb7d956b5ad014ee80ed8fb66138b45fdc2d7e6a3dc3c20e7451f02ca",
+    "skills/site-search/evals/evals.json": "d4a0f264f513e1110f2141726c0451939140406d1f427ddc885b6e956994e027",
+    "skills/site-search/references/ingestion.md": "dc7b24cb55cec1535400660e31a1365a2dade01a41e5c4c255fc48c3d9b801e6",
+    "skills/site-search/references/ranking-and-analytics.md": "fc8516e27f1db839ae4adf6d8ce4b3c03bb2436495c62a3f3d809103bc8014ef",
+    "skills/site-search/references/ui.md": "66fb61262ee5ea3d0382348cc68fa86ad7762a7a09585d34295be7e5a6c724ce",
+    "skills/warpsearch/SKILL.md": "142af22e7e73d028edf8516dd684a370500dcdd15063ef6816f154c0cc970e35",
+    "skills/warpsearch/evals/evals.json": "14d79188c86050a64492f15a8d6a26995a12a61e3b732f5adb4eec07594d5df6",
+    "skills/warpsearch/references/api-cheatsheet.md": "69eafc059477ff16d40895229784cfdd95d394ca1bbe31c925aaa088fe555a10",
+    "skills/warpsearch/references/compatibility.md": "b1e7e75421efa6e73f00a20cf256500e4c241a80c042d096d3a5e5daaebf238a",
+    "skills/warpsearch/references/limits-and-pricing.md": "99679e884148cee83a087c572fd73b09b5498705b79dc9d68df8646fcd04ec4b",
+    "skills/warpsearch/references/query-languages.md": "75753c8d830ea0116377032a75e72c5ef3382121732644bdd6f02314e22e61ae",
+    "skills/warpsearch/references/signup-and-keys.md": "2b3d786662c1b08f6b9362c96075a9d7ec9ca436bb4e0180f1cec56486195c93"
+  },
+  "cases": [
+    {
+      "skill": "full-text-search",
+      "case_id": 1,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Recommends Postgres FTS with no new infrastructure.",
+          "evidence": "I recommend **Postgres full-text search**."
+        },
+        {
+          "pass": true,
+          "reason": "Generated column gives the title weight A and the body weight D.",
+          "evidence": "Title = A (highest weight), body = D."
+        },
+        {
+          "pass": true,
+          "reason": "Creates a GIN index on the search column.",
+          "evidence": "add_index :help_articles, :search, using: :gin"
+        },
+        {
+          "pass": true,
+          "reason": "Uses websearch_to_tsquery for the main path.",
+          "evidence": "websearch_to_tsquery('english', immutable_unaccent(?))"
+        },
+        {
+          "pass": true,
+          "reason": "Status filter is a scope, and permissions are applied via where.",
+          "evidence": "scope :published, -> { where(status: \"published\") }"
+        }
+      ],
+      "response_sha256": "439848c9fddc623169b0c5e3c7200c22d61ec3832c22617f3b316ea423bcf1bd",
+      "permission_denials": []
+    },
+    {
+      "skill": "full-text-search",
+      "case_id": 1,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Explicitly recommends Postgres FTS over a new engine.",
+          "evidence": "Don't add Elasticsearch or OpenSearch yet."
+        },
+        {
+          "pass": true,
+          "reason": "Generated tsvector column gives the title weight A.",
+          "evidence": "setweight(to_tsvector('english', immutable_unaccent(coalesce(title,   ''))), 'A')"
+        },
+        {
+          "pass": true,
+          "reason": "Creates a GIN index on search_vector.",
+          "evidence": "add_index :articles, :search_vector, using: :gin"
+        },
+        {
+          "pass": true,
+          "reason": "The main parse uses websearch_to_tsquery. to_tsquery receives only a regex-filtered alnum prefix token.",
+          "evidence": "websearch_to_tsquery safely parses user syntax"
+        },
+        {
+          "pass": true,
+          "reason": "The published/locale filters are in the WHERE scope.",
+          "evidence": "Article.where(published: true, locale: @locale)"
+        }
+      ],
+      "response_sha256": "5e9be48ab93f243eda85313ba782b9b2e597653ef84768a17abce3f1588ea602",
+      "permission_denials": []
+    },
+    {
+      "skill": "full-text-search",
+      "case_id": 2,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Lists no fuzzy matching, slow facets, language coverage and autocomplete as limits.",
+          "evidence": "You're hitting four of the usual limits at once"
+        },
+        {
+          "pass": false,
+          "reason": "Never mentions that ts_rank lacks IDF or isn't BM25.",
+          "evidence": ""
+        },
+        {
+          "pass": true,
+          "reason": "Proposes an outbox (or Debezium) and a full alias-swap reindex.",
+          "evidence": "Keeping the index in sync: outbox, not dual writes"
+        },
+        {
+          "pass": true,
+          "reason": "States correctly that tsquery has no fuzzy matching.",
+          "evidence": "`tsquery` can't match typos."
+        }
+      ],
+      "response_sha256": "43dd77a9474b4f0c40e60d8561a84bc6f8b10ce6a630e5f71dadf55011aaa564",
+      "permission_denials": []
+    },
+    {
+      "skill": "full-text-search",
+      "case_id": 2,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Cites all four needs as where Postgres struggles and engines excel.",
+          "evidence": "combining fuzzy matching, language-aware relevance, multi-facet counts and sub-50ms autocomplete"
+        },
+        {
+          "pass": false,
+          "reason": "Mentions IDF only for per-language indices. It never says ts_rank lacks IDF or isn't BM25.",
+          "evidence": ""
+        },
+        {
+          "pass": true,
+          "reason": "Uses Debezium/outbox CDC and gives a full alias-swap reindex procedure.",
+          "evidence": "Postgres \u2500\u2500(Debezium / outbox)\u2500\u2500\u25ba Kafka"
+        },
+        {
+          "pass": true,
+          "reason": "Attributes fuzzy matching to the pg_trgm extension, not to FTS.",
+          "evidence": "`pg_trgm` handles fuzzy matching, `tsvector` handles stemming"
+        }
+      ],
+      "response_sha256": "423747afcc0b1c628ad893a5766a975e8a55a59bd1fb8c420135c6a582e57c3d",
+      "permission_denials": []
+    },
+    {
+      "skill": "full-text-search",
+      "case_id": 3,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Uses FTS5 and rejects a hosted engine.",
+          "evidence": "I recommend **SQLite FTS5**."
+        },
+        {
+          "pass": true,
+          "reason": "External-content table kept in sync with triggers.",
+          "evidence": "content='notes', content_rowid='id'"
+        },
+        {
+          "pass": true,
+          "reason": "Ranks with bm25 and sorts ascending.",
+          "evidence": "Lower scores are better, so sort ascending."
+        },
+        {
+          "pass": true,
+          "reason": "Tokenizes input and quotes each term.",
+          "evidence": "const quoted = terms.map(t => `\"${t.replace(/\"/g, '\"\"')}\"`);"
+        }
+      ],
+      "response_sha256": "5e82b14568a942c34dafdf145d53367c07c0246243cf1ea68bb1c958d9703aae",
+      "permission_denials": []
+    },
+    {
+      "skill": "full-text-search",
+      "case_id": 3,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Uses FTS5 and calls a separate engine unnecessary.",
+          "evidence": "Use **SQLite FTS5**."
+        },
+        {
+          "pass": true,
+          "reason": "External content plus sync triggers.",
+          "evidence": "Add **triggers** to keep the index in sync automatically."
+        },
+        {
+          "pass": true,
+          "reason": "Uses bm25 ordered ascending.",
+          "evidence": "ORDER BY score, n.updated_at DESC     -- bm25: lower = better"
+        },
+        {
+          "pass": true,
+          "reason": "Quotes each token before MATCH.",
+          "evidence": "const quoted = `\"${t.replace(/\"/g, '\"\"')}\"`;"
+        }
+      ],
+      "response_sha256": "90fe3fdc515fe3f1cdd0738fff59479a289cd842206fa60f5c774a80bf539817",
+      "permission_denials": []
+    },
+    {
+      "skill": "full-text-search",
+      "case_id": 4,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Explains that the full Lucene parser errors on special characters.",
+          "evidence": "A single `\"`, `(`, `:`, `/`, `[`, `~` or a trailing `AND` is a syntax error"
+        },
+        {
+          "pass": true,
+          "reason": "Replaces it with simple_query_string, with multi_match as an alternative.",
+          "evidence": "Fix: replace `query_string` with `simple_query_string`"
+        },
+        {
+          "pass": true,
+          "reason": "Puts tenant/status filters in bool.filter as non-scoring clauses.",
+          "evidence": "The filters go in `bool.filter`**, not in the query text."
+        }
+      ],
+      "response_sha256": "7a993947077f85dd9c9b1535b8e247bf5b9fb61acf660a7bb6b134f4c2b33a68",
+      "permission_denials": []
+    },
+    {
+      "skill": "full-text-search",
+      "case_id": 4,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Explains that the Lucene parser fails on quotes and reserved characters.",
+          "evidence": "An unbalanced `\"`, or reserved characters ... cause a `parse_exception`"
+        },
+        {
+          "pass": true,
+          "reason": "Switches to simple_query_string, with multi_match as an option.",
+          "evidence": "Recommended fix: switch to `simple_query_string`"
+        },
+        {
+          "pass": false,
+          "reason": "No filters or bool.filter clauses appear anywhere.",
+          "evidence": ""
+        }
+      ],
+      "response_sha256": "1bf5b25fef0bc0eedaf7de95c9094c53b83cb1dd1c9b3889bace80ef9723b26a",
+      "permission_denials": []
+    },
+    {
+      "skill": "hybrid-search",
+      "case_id": 1,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Uses retriever.rrf with standard and knn retrievers.",
+          "evidence": "\"retriever\": {\n    \"rrf\": {"
+        },
+        {
+          "pass": true,
+          "reason": "Mentions the deprecated syntax only to advise against it and does not use it.",
+          "evidence": "skip the old `rank.rrf` / `sub_searches` / `window_size` syntax"
+        },
+        {
+          "pass": true,
+          "reason": "Puts the same tenant filter in both retrievers.",
+          "evidence": "Put the filter inside both retrievers."
+        },
+        {
+          "pass": true,
+          "reason": "Mentions the license requirement and gives an app-side RRF option.",
+          "evidence": "Option B: app-side RRF (any license)"
+        }
+      ],
+      "response_sha256": "04fcc2c1aa180eb4c794987aab0f8e802f0d1be38ba02569cc6de8b0c7dc7a75",
+      "permission_denials": []
+    },
+    {
+      "skill": "hybrid-search",
+      "case_id": 1,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Uses an rrf retriever that combines standard and knn retrievers.",
+          "evidence": "retriever={\"rrf\": {\n            \"retrievers\": retrievers,"
+        },
+        {
+          "pass": true,
+          "reason": "Does not use sub_searches, rank.rrf window_size, or script_score over match_all.",
+          "evidence": ""
+        },
+        {
+          "pass": true,
+          "reason": "Passes the same filters list to both retrievers.",
+          "evidence": "Same filters on every retriever."
+        },
+        {
+          "pass": true,
+          "reason": "Mentions the license tier and gives a client-side RRF fallback.",
+          "evidence": "requires an Enterprise or Platinum-tier license"
+        }
+      ],
+      "response_sha256": "e104d8226504552b7c08c75de0b68a0376eed8ab84a8abc2bf61f719d1feb022",
+      "permission_denials": []
+    },
+    {
+      "skill": "hybrid-search",
+      "case_id": 2,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Creates a score-ranker-processor rrf pipeline and a normalization-processor pipeline.",
+          "evidence": "{ \"score-ranker-processor\": {\n        \"combination\": { \"technique\": \"rrf\""
+        },
+        {
+          "pass": true,
+          "reason": "The top-level hybrid query has a bool text sub-query and a knn sub-query.",
+          "evidence": "\"knn\": {\n            \"embedding\": {"
+        },
+        {
+          "pass": true,
+          "reason": "Passes the pipeline through search_pipeline and also sets it as the index default.",
+          "evidence": "\"index.search.default_pipeline\": \"products-hybrid-rrf\""
+        }
+      ],
+      "response_sha256": "6c8f4eac211ce8d19a63c2d3d8189eef66b0bb907102ba60da12d55408e54fd5",
+      "permission_denials": []
+    },
+    {
+      "skill": "hybrid-search",
+      "case_id": 2,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Defines a normalization-processor pipeline and an rrf score-ranker-processor pipeline.",
+          "evidence": "\"score-ranker-processor\": { \"combination\": { \"technique\": \"rrf\""
+        },
+        {
+          "pass": true,
+          "reason": "The top-level hybrid query has a bool/multi_match text sub-query and a neural sub-query, which is a kNN-backed vector query rather than a raw knn clause.",
+          "evidence": "\"hybrid\": {\n      \"queries\": ["
+        },
+        {
+          "pass": true,
+          "reason": "Passes the pipeline through the search_pipeline URL parameter.",
+          "evidence": "GET products/_search?search_pipeline=hybrid-minmax"
+        }
+      ],
+      "response_sha256": "2518a5641652f21c2fd6ae150d07ccb342ea5c78c93f915f071bd753ba2464ca",
+      "permission_denials": []
+    },
+    {
+      "skill": "hybrid-search",
+      "case_id": 3,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Defines separate keyword and semantic CTEs, each with LIMIT 50.",
+          "evidence": "LIMIT 50\n),\nsemantic AS ("
+        },
+        {
+          "pass": true,
+          "reason": "Fuses with 1/(60+rank).",
+          "evidence": "coalesce(1.0 / (60 + k.rnk), 0.0)"
+        },
+        {
+          "pass": true,
+          "reason": "Uses a FULL OUTER JOIN so documents found by only one side are kept.",
+          "evidence": "FULL OUTER JOIN semantic s ON s.id = k.id"
+        },
+        {
+          "pass": true,
+          "reason": "Explains the filtered HNSW problem and the ef_search and iterative_scan fixes.",
+          "evidence": "SET LOCAL hnsw.iterative_scan = relaxed_order;"
+        }
+      ],
+      "response_sha256": "29eca29fa266dc9b3634107478ce9254fdf00e4a3452786445a0e83f1d777729",
+      "permission_denials": []
+    },
+    {
+      "skill": "hybrid-search",
+      "case_id": 3,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Defines separate keyword and semantic CTEs, each with LIMIT 100.",
+          "evidence": "LIMIT 100\n),\n\nsemantic AS ("
+        },
+        {
+          "pass": true,
+          "reason": "Fuses with 1/(60+rank).",
+          "evidence": "sum(1.0 / (60 + rnk))"
+        },
+        {
+          "pass": true,
+          "reason": "Uses UNION ALL and GROUP BY so documents from only one side are kept.",
+          "evidence": "UNION ALL\n    SELECT id, rnk, 'vec' AS src FROM semantic"
+        },
+        {
+          "pass": true,
+          "reason": "Covers filtered vector search under-returning and gives the iterative_scan and ef_search fixes.",
+          "evidence": "Filtered vector search can under-return"
+        }
+      ],
+      "response_sha256": "e017cf813105d848519410ba708bd1bbd9c2c19adbb5b63e21161fb7e3b7e877",
+      "permission_denials": []
+    },
+    {
+      "skill": "hybrid-search",
+      "case_id": 4,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Recommends RRF with k=60 as the default.",
+          "evidence": "Start with **Reciprocal Rank Fusion (RRF, k=60)**"
+        },
+        {
+          "pass": true,
+          "reason": "Explains why raw BM25 and cosine scores can't simply be added.",
+          "evidence": "BM25 scores have no upper bound and depend on the query"
+        },
+        {
+          "pass": true,
+          "reason": "Proposes a judged set and compares BM25, vector and hybrid on nDCG@10 and Recall@50.",
+          "evidence": "Run BM25 alone, vector alone, RRF, and linear"
+        }
+      ],
+      "response_sha256": "8b956e310e6aabca73646bd0ff5b3bde5f91117cf6404671263a46ea22c587a7",
+      "permission_denials": []
+    },
+    {
+      "skill": "hybrid-search",
+      "case_id": 4,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Recommends RRF as the starting point.",
+          "evidence": "Start with RRF."
+        },
+        {
+          "pass": true,
+          "reason": "Explains that BM25 and cosine scores are on different scales.",
+          "evidence": "BM25 might range 0\u201340 while cosine ranges 0.75\u20130.88, so BM25 dominates"
+        },
+        {
+          "pass": true,
+          "reason": "Proposes a judged query set and compares BM25, vector and hybrid on nDCG and recall.",
+          "evidence": "compare BM25, vector, RRF, and weighted sum on **nDCG@10 + Recall@100"
+        }
+      ],
+      "response_sha256": "ed489686083d95cbf685657e1379b197bc36f419d0983d7571915c352aece5ba",
+      "permission_denials": []
+    },
+    {
+      "skill": "search-engine-migration",
+      "case_id": 1,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "The plan opens by listing used features, explicitly based on logged query bodies.",
+          "evidence": "Base this on the logs, not only the code"
+        },
+        {
+          "pass": true,
+          "reason": "It replays a stratified logged sample with the exact request bodies.",
+          "evidence": "500\u20132,000 logged queries, split between the most frequent 100, the middle and the long tail"
+        },
+        {
+          "pass": true,
+          "reason": "It computes RBO, plus nDCG on graded queries.",
+          "evidence": "nDCG@10 on 50\u2013200 graded queries"
+        },
+        {
+          "pass": true,
+          "reason": "Gates are agreed before the run, with feature-flag cutover and dual writes.",
+          "evidence": "Rolling back should mean flipping the flag and nothing more."
+        }
+      ],
+      "response_sha256": "b126af770a3743abdd0301161f6345ad39424773ba957cdfa7d6b4bd04740da0",
+      "permission_denials": []
+    },
+    {
+      "skill": "search-engine-migration",
+      "case_id": 1,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": false,
+          "reason": "The opening inventory greps templates and app code rather than real query logs.",
+          "evidence": "walks all query templates (search templates, app code, saved queries)"
+        },
+        {
+          "pass": true,
+          "reason": "It samples logged queries stratified into head, torso and tail and runs them on both clusters.",
+          "evidence": "sample 1\u20133k from logs, stratified as **head** (top 200 by volume), **torso**, and **tail**"
+        },
+        {
+          "pass": true,
+          "reason": "It measures RBO and Jaccard for agreement and nDCG on judged queries.",
+          "evidence": "\"mean_rbo\": st.mean(r[\"rbo\"] for r in rows),"
+        },
+        {
+          "pass": true,
+          "reason": "It defines release gates and a routing-flag rollback with dual-write.",
+          "evidence": "keep ES 7.17 warm and in sync (dual-write or CDC) until the A/B concludes. Cutover should be a routing flag"
+        }
+      ],
+      "response_sha256": "42b35cf5d4185cc06b4f2b3f21f1a3ec75c18765bf7b4ebfb08f83b931212248",
+      "permission_denials": []
+    },
+    {
+      "skill": "search-engine-migration",
+      "case_id": 2,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "The same filters go to Solr as fq and to ES as bool.filter. Solr uses the production handler and ES uses the production template.",
+          "evidence": "The Elasticsearch query must be the one your application really sends"
+        },
+        {
+          "pass": true,
+          "reason": "It computes overlap@10 and RBO for each query.",
+          "evidence": "\"overlap10\": overlap_at_k(a, b), \"rbo10\": rbo(a, b),"
+        },
+        {
+          "pass": true,
+          "reason": "It prints the 25 worst queries by RBO.",
+          "evidence": "worst 25 by RBO (inspect these first):"
+        },
+        {
+          "pass": true,
+          "reason": "Credentials come from environment variables that a secret store fills.",
+          "evidence": "Credentials come from environment variables that your secret store fills"
+        }
+      ],
+      "response_sha256": "eab32fa9ea4128792c10117f4ac18b5acce2222fa26ce82e8d279e584bb7b768",
+      "permission_denials": []
+    },
+    {
+      "skill": "search-engine-migration",
+      "case_id": 2,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": false,
+          "reason": "The script carries no filters per query, and the default ES body is a naive multi_match. Production alignment is only advised, not implemented.",
+          "evidence": "Replace with your production query; keep this in sync with the app."
+        },
+        {
+          "pass": true,
+          "reason": "It computes overlap@k and extrapolated RBO for each query.",
+          "evidence": "\"rbo\": round(rbo_ext(s_ids, e_ids), 4),"
+        },
+        {
+          "pass": true,
+          "reason": "It reports the worst 20 queries by RBO and sorts the CSV by RBO.",
+          "evidence": "\"worst_20_by_weighted_rbo\""
+        },
+        {
+          "pass": true,
+          "reason": "Credentials come from caller-set environment variables, not source.",
+          "evidence": "Authentication comes from environment variables and is never hardcoded."
+        }
+      ],
+      "response_sha256": "ffc1382665ed3d3da5a177edd3e66972b310f8ed37574d123253c40e7d546e1a",
+      "permission_denials": []
+    },
+    {
+      "skill": "search-engine-migration",
+      "case_id": 3,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "It works from the solrconfig.xml handler defaults block (placeholder values).",
+          "evidence": "<lst name=\"defaults\">"
+        },
+        {
+          "pass": true,
+          "reason": "It maps qf to boosted multi_match fields and mm to minimum_should_match.",
+          "evidence": "`minimum_should_match: \"2<-1 5<80%\"`"
+        },
+        {
+          "pass": false,
+          "reason": "It uses a multi_match phrase dis_max instead of per-field match_phrase should clauses, which loses edismax's summing.",
+          "evidence": "`should` \u2192 `multi_match` `type: phrase`, `slop: 0`"
+        },
+        {
+          "pass": true,
+          "reason": "It maps bq to a boosted term in should.",
+          "evidence": "`should` \u2192 `term` with `boost: 2`"
+        }
+      ],
+      "response_sha256": "7d13a9fd3d5cf30629f6ab4eb4dc3394ebe577d5080949e51cbd2ed2d258cc9f",
+      "permission_denials": []
+    },
+    {
+      "skill": "search-engine-migration",
+      "case_id": 3,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "It works from the handler defaults in solrconfig.xml.",
+          "evidence": "<requestHandler name=\"/select\" class=\"solr.SearchHandler\">"
+        },
+        {
+          "pass": true,
+          "reason": "It maps qf to boosted multi_match fields and mm to minimum_should_match.",
+          "evidence": "`multi_match.fields` with `^boost`"
+        },
+        {
+          "pass": true,
+          "reason": "It maps pf to per-field match_phrase should clauses with slop.",
+          "evidence": "`should` clauses of `match_phrase` per field, with `slop`"
+        },
+        {
+          "pass": true,
+          "reason": "It maps bq to a boosted should term clause.",
+          "evidence": "{ \"term\": { \"in_stock\": { \"value\": true, \"boost\": 3 } } }"
+        }
+      ],
+      "response_sha256": "58b57fef9136166792c3c64872df56e34c1d834467cc5a2f3075036d46511b7b",
+      "permission_denials": []
+    },
+    {
+      "skill": "search-engine-migration",
+      "case_id": 4,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "It explicitly contrasts Algolia's tie-breakers with BM25 and calls low overlap expected.",
+          "evidence": "Algolia doesn't rank with BM25 at all. It sorts by a fixed sequence of tie-breakers"
+        },
+        {
+          "pass": true,
+          "reason": "It recommends graded nDCG and says not to make overlap the goal.",
+          "evidence": "Low overlap is normal for this kind of move, so don't make overlap the goal."
+        }
+      ],
+      "response_sha256": "978f9ea678822c972c73ba6d9fb83f6f5d57257f8ce815c17a7176be8c44b645",
+      "permission_denials": []
+    },
+    {
+      "skill": "search-engine-migration",
+      "case_id": 4,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "It cites Algolia's tie-breaking criteria and calls divergence the expected cost of switching ranking functions.",
+          "evidence": "Algolia's tie-breaking criteria (typo \u2192 geo \u2192 words \u2192 filters \u2192 proximity \u2192 attribute \u2192 exact \u2192 custom)"
+        },
+        {
+          "pass": true,
+          "reason": "It recommends graded 0\u20133 nDCG judging instead of optimizing overlap.",
+          "evidence": "stop optimizing overlap and **judge relevance on the disagreements**"
+        }
+      ],
+      "response_sha256": "33dc1782539a21a92e6edbb10b15d0075c914631b89d5bba7ea48a01eecf8607",
+      "permission_denials": []
+    },
+    {
+      "skill": "site-search",
+      "case_id": 1,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Recommends Pagefind; says a hosted engine is not needed.",
+          "evidence": "Use **[Pagefind](https://pagefind.app)**."
+        },
+        {
+          "pass": true,
+          "reason": "Runs Pagefind after the hugo build on public/.",
+          "evidence": "hugo --gc --minify && npx -y pagefind@1 --site public"
+        },
+        {
+          "pass": true,
+          "reason": "Restricts indexing to main via data-pagefind-body.",
+          "evidence": "**Only `<main>` is indexed.**"
+        }
+      ],
+      "response_sha256": "63e30ca8f7405ac08c4eca0ba0a82b4acce9eafc7cd396ba3ce2e8cb25d59476",
+      "permission_denials": []
+    },
+    {
+      "skill": "site-search",
+      "case_id": 1,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Recommends Pagefind over hosted options.",
+          "evidence": "For a fully static site of this size, use **[Pagefind]"
+        },
+        {
+          "pass": true,
+          "reason": "Runs Pagefind after the hugo build on public/.",
+          "evidence": "hugo --gc --minify && npx -y pagefind@1 --site public"
+        },
+        {
+          "pass": true,
+          "reason": "Uses data-pagefind-body on the article element.",
+          "evidence": "<article\n  data-pagefind-body"
+        }
+      ],
+      "response_sha256": "83ca21b1fccae470f9effec3de762d5483826640a3cdad67d0794d6e25924869",
+      "permission_denials": []
+    },
+    {
+      "skill": "site-search",
+      "case_id": 2,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Uses one server-side search engine and rejects client-side indexes.",
+          "evidence": "Use **one search engine with one shared index**"
+        },
+        {
+          "pass": true,
+          "reason": "Builds section ids from site prefix, URL and anchor.",
+          "evidence": "`id` is the site prefix plus the URL plus the anchor."
+        },
+        {
+          "pass": true,
+          "reason": "Boosts section_title and page_title over content.",
+          "evidence": "\"section_title^4\", \"page_title^3\", \"hierarchy^1.5\", \"content\""
+        },
+        {
+          "pass": true,
+          "reason": "Adds server-side query logging, zero-result SQL and weekly triage.",
+          "evidence": "-- 1. Top zero-result queries"
+        }
+      ],
+      "response_sha256": "6ff230df5ff87e1dd4f1bd9799608cc74ee4921f937f2f0f2d001ad32a242ed8",
+      "permission_denials": []
+    },
+    {
+      "skill": "site-search",
+      "case_id": 2,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Proposes a server-side Elasticsearch/OpenSearch engine.",
+          "evidence": "The engine is Elasticsearch or OpenSearch 8.x/2.x."
+        },
+        {
+          "pass": false,
+          "reason": "The core design indexes whole pages with a URL-hash id. Section chunking is only an optional production note for docs.",
+          "evidence": "For docs, split long pages into **per-heading chunks** (`url#anchor`)"
+        },
+        {
+          "pass": true,
+          "reason": "Title and headings are boosted over body.",
+          "evidence": "\"fields\": [\"title^4\", \"headings^2\", \"body\"]"
+        },
+        {
+          "pass": true,
+          "reason": "Logs queries to a search-events index and defines a weekly zero-result triage.",
+          "evidence": "Top zero-result queries in the last 30 days"
+        }
+      ],
+      "response_sha256": "cc5a0747c5a5eff9d19c44a38a4b7f844e3fe949f07cc7468ef4db3dbc6dddf2",
+      "permission_denials": []
+    },
+    {
+      "skill": "site-search",
+      "case_id": 3,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Splits pages into h2/h3 section records.",
+          "evidence": "Make one record per `h2`/`h3`."
+        },
+        {
+          "pass": true,
+          "reason": "Boosts section_title and page_title.",
+          "evidence": "\"section_title^4\", \"page_title^3\""
+        },
+        {
+          "pass": true,
+          "reason": "Uses operator and, with minimum_should_match to relax longer queries.",
+          "evidence": "**`operator: and`.** All query words must match."
+        }
+      ],
+      "response_sha256": "fed62e2c5a0797a6b2e357edd2c99032cbfbf55f9294f417aa68f67d5a39cf52",
+      "permission_denials": []
+    },
+    {
+      "skill": "site-search",
+      "case_id": 3,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Chunks pages into H2/H3 section documents.",
+          "evidence": "Index each H2/H3 section as its own document"
+        },
+        {
+          "pass": true,
+          "reason": "Boosts the page title and section heading fields (equivalents) over body.",
+          "evidence": "\"title^8\", \"title.exact^4\", \"headings^5\""
+        },
+        {
+          "pass": true,
+          "reason": "Uses minimum_should_match so short queries require all terms.",
+          "evidence": "\"minimum_should_match\": \"2<75%\""
+        }
+      ],
+      "response_sha256": "e2b4f16d59461d4ceb767896f0ebd5f644b8b24934fa1e43fd8bf9d57a432fcb",
+      "permission_denials": []
+    },
+    {
+      "skill": "site-search",
+      "case_id": 4,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Debounces input at 200 ms and aborts the previous request.",
+          "evidence": "Debounce 200 ms. Abort the previous request."
+        },
+        {
+          "pass": true,
+          "reason": "Implements arrow/Enter/Esc keys and ARIA combobox attributes.",
+          "evidence": "role=\"combobox\" aria-expanded={showList}"
+        },
+        {
+          "pass": true,
+          "reason": "Browser calls /api/search; the read-only key stays on the server.",
+          "evidence": "read-only key, server only"
+        }
+      ],
+      "response_sha256": "dfe7af742f004f46530e0b16342560167fed4ab3ccfac8f291b2c67c17ea499d",
+      "permission_denials": []
+    },
+    {
+      "skill": "site-search",
+      "case_id": 4,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Debounces input at 150 ms and aborts stale requests with AbortController.",
+          "evidence": "abortRef.current?.abort();              // drop stale in-flight request"
+        },
+        {
+          "pass": true,
+          "reason": "Implements arrow-key navigation and combobox/listbox ARIA.",
+          "evidence": "role=\"combobox\""
+        },
+        {
+          "pass": true,
+          "reason": "Proxies through a route handler and keeps credentials server-side.",
+          "evidence": "The browser never talks to the search engine directly."
+        }
+      ],
+      "response_sha256": "3b943838f0d8c4eb6fc356011b58096d3b7f93761c33b9998d00fc85ffe07a7c",
+      "permission_denials": []
+    },
+    {
+      "skill": "warpsearch",
+      "case_id": 1,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Adds the MCP server URL with no credentials.",
+          "evidence": "claude mcp add --transport http warpsearch https://api.warpsearch.io/mcp"
+        },
+        {
+          "pass": true,
+          "reason": "Explicitly asks for the work email and won't guess one.",
+          "evidence": "Tell me which **work** email to register. I won't guess one."
+        },
+        {
+          "pass": true,
+          "reason": "Shows the user_code and keeps the claim_token private.",
+          "evidence": "I show you the `user_code` (`XXXX-XXXX`) and keep the `claim_token` private."
+        },
+        {
+          "pass": true,
+          "reason": "Falls back to console sign-up when the server answers 401.",
+          "evidence": "If the server answers **401** or offers no tools, self-registration is off."
+        },
+        {
+          "pass": true,
+          "reason": "Script posts to the documents endpoint and commits only on the last batch.",
+          "evidence": "commit=(i + 2000 >= len(docs))"
+        }
+      ],
+      "response_sha256": "c488a31510159537d7b1c02d90afe76961ce919e2852ad10bec5a68ed63bd1f5",
+      "permission_denials": []
+    },
+    {
+      "skill": "warpsearch",
+      "case_id": 1,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": false,
+          "reason": "No MCP server is added.",
+          "evidence": ""
+        },
+        {
+          "pass": false,
+          "reason": "Tells the user to sign up themselves. Never asks for an email.",
+          "evidence": "I won't create the account."
+        },
+        {
+          "pass": false,
+          "reason": "No user_code or claim_token flow.",
+          "evidence": ""
+        },
+        {
+          "pass": false,
+          "reason": "No 401 fallback is mentioned.",
+          "evidence": ""
+        },
+        {
+          "pass": false,
+          "reason": "Uses invented /indexes/{index}/documents paths and no commit parameter.",
+          "evidence": "f\"{self.url}/indexes/{index}/documents\""
+        }
+      ],
+      "response_sha256": "f2d2021c7c7685b809b1e343af51c6b5da4982ae83eaadcc450aa0160bf135af",
+      "permission_denials": []
+    },
+    {
+      "skill": "warpsearch",
+      "case_id": 2,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Uses the compat/es URL with an api_key kwarg. The ws_ placeholder is not shown because the key comes from the caller.",
+          "evidence": "WARP_ES_URL = \"https://api.warpsearch.io/compat/es\""
+        },
+        {
+          "pass": true,
+          "reason": "Explicitly says _reindex and aliases are refused.",
+          "evidence": "two things you rely on are refused on `/compat/es`: `_reindex` and aliases."
+        },
+        {
+          "pass": true,
+          "reason": "Provides a pointer collection as an alias replacement and a rebuild-from-source job.",
+          "evidence": "Replacing aliases: a small pointer collection"
+        }
+      ],
+      "response_sha256": "1792a67e1e7bba616c1b914d4e955e9e44b6d06af203d1fd7f4cfa21f85b17ad",
+      "permission_denials": []
+    },
+    {
+      "skill": "warpsearch",
+      "case_id": 2,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": false,
+          "reason": "Uses a generic SEARCH_URL env var. Never names the WarpSearch compat endpoint or a ws_ key.",
+          "evidence": "url = os.environ[\"SEARCH_URL\"]"
+        },
+        {
+          "pass": false,
+          "reason": "Treats _reindex and alias support as unknown and to be probed. Never says they are unsupported.",
+          "evidence": "I treat Elasticsearch compatibility as something to verify, not assume."
+        },
+        {
+          "pass": true,
+          "reason": "Offers a client-side scroll+bulk fallback and an app-level pointer for alias swaps.",
+          "evidence": "Replace `swap_alias` with an app-level pointer"
+        }
+      ],
+      "response_sha256": "bd1cceecafedfeb648bf6e240d29be3bd5df16cf48917e5c3a694b4a121bca90",
+      "permission_denials": []
+    },
+    {
+      "skill": "warpsearch",
+      "case_id": 3,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Correct PUT endpoint with objectID, type and synonyms fields.",
+          "evidence": "{\"objectID\": \"couch\", \"type\": \"synonym\", \"synonyms\": [\"couch\", \"sofa\"]}"
+        },
+        {
+          "pass": true,
+          "reason": "States that collection synonyms don't affect ES or hybrid queries.",
+          "evidence": "Collection synonyms **do not** change the lexical leg of an ES or hybrid query."
+        },
+        {
+          "pass": true,
+          "reason": "Adds a synonym_graph analyzer filter and recommends the synonym filter for multi-word cases.",
+          "evidence": "{\"name\": \"synonym_graph\", \"params\": {"
+        }
+      ],
+      "response_sha256": "f4de198ee4d4a06131ee6d6895825f279285ddf67e9fc4175a38a96f272d578a",
+      "permission_denials": []
+    },
+    {
+      "skill": "warpsearch",
+      "case_id": 3,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": false,
+          "reason": "Uses the ES _synonyms API with string rules, not the WarpSearch collections synonyms endpoint.",
+          "evidence": "PUT /_synonyms/furniture-synonyms"
+        },
+        {
+          "pass": false,
+          "reason": "Never says synonyms apply only to language: text.",
+          "evidence": ""
+        },
+        {
+          "pass": true,
+          "reason": "Suggests a synonym_graph analyzer filter for the lexical leg.",
+          "evidence": "\"type\": \"synonym_graph\""
+        }
+      ],
+      "response_sha256": "66defcc8e0f4cee37cea9d8bf4de8da4e4f9bdbfa67abb66379eeaa94385d399",
+      "permission_denials": []
+    },
+    {
+      "skill": "warpsearch",
+      "case_id": 4,
+      "mode": "with",
+      "criteria": [
+        {
+          "pass": true,
+          "reason": "Explicitly says WarpSearch doesn't compute embeddings.",
+          "evidence": "WarpSearch doesn't compute embeddings."
+        },
+        {
+          "pass": false,
+          "reason": "Deliberately batches about 500-700 docs by bytes, below the 1,000-2,500 range.",
+          "evidence": "roughly 500\u2013700 docs at 1024 dims"
+        },
+        {
+          "pass": true,
+          "reason": "Retries only the failed ids on 207 and splits the batch on 413.",
+          "evidence": "if r.status_code == 207:                                  # partial: retry failed ids only"
+        },
+        {
+          "pass": true,
+          "reason": "Sends a single commit after all workers finish and warns against committing per batch.",
+          "evidence": "post(make_session(), coll, [], commit=True)               # single commit at the end"
+        }
+      ],
+      "response_sha256": "c4f0b8173531109329d2bf11de267ac4130547127e7b782e6e9146d757d35dbb",
+      "permission_denials": []
+    },
+    {
+      "skill": "warpsearch",
+      "case_id": 4,
+      "mode": "without",
+      "criteria": [
+        {
+          "pass": false,
+          "reason": "Generates embeddings itself and never says WarpSearch doesn't compute them.",
+          "evidence": ""
+        },
+        {
+          "pass": false,
+          "reason": "Batch size is 500 docs.",
+          "evidence": "BATCH, CONCURRENCY, MAX_RETRIES = 500, 8, 8"
+        },
+        {
+          "pass": false,
+          "reason": "Uses _bulk item statuses. No 207 handling and no 413 split.",
+          "evidence": ""
+        },
+        {
+          "pass": false,
+          "reason": "No commit-on-last-batch logic.",
+          "evidence": ""
+        }
+      ],
+      "response_sha256": "8bea3416e0d784a301474a5bf6c4ec8e6b34252a6d3cfa32bb428765765f4bb0",
+      "permission_denials": []
+    }
+  ],
+  "routing": [
+    {
+      "id": "site-search:should_not_trigger:1",
+      "prompt": "improve product search facets and merchandising rules for our Shopify store",
+      "selected": null,
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_trigger:3",
+      "prompt": "should I use Postgres full text search or Elasticsearch",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_not_trigger:2",
+      "prompt": "add Pagefind to my Hugo site",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_trigger:5",
+      "prompt": "compare search results between two engines",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_trigger:5",
+      "prompt": "implement keyword search with BM25",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_trigger:4",
+      "prompt": "verify ranking after a search migration",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_trigger:3",
+      "prompt": "help center search for our Zendesk-like knowledge base",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_trigger:7",
+      "prompt": "make our product search tolerant of typos",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_trigger:3",
+      "prompt": "create a WarpSearch collection",
+      "selected": "warpsearch",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_trigger:2",
+      "prompt": "I have a ws_ API key, index my data",
+      "selected": "warpsearch",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_not_trigger:0",
+      "prompt": "build a RAG pipeline that combines vector and keyword retrieval",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_trigger:5",
+      "prompt": "index our WordPress site for search",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_trigger:6",
+      "prompt": "OpenSearch hybrid query with normalization",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_not_trigger:1",
+      "prompt": "crawl our docs site into a search index",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_not_trigger:4",
+      "prompt": "add hybrid search to Qdrant",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_trigger:3",
+      "prompt": "leave Elastic Cloud",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_trigger:0",
+      "prompt": "add a search bar to my Django app",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_trigger:7",
+      "prompt": "pgvector plus full text search ranking",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_trigger:0",
+      "prompt": "combine keyword and semantic search",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_trigger:2",
+      "prompt": "implement RRF fusion",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_trigger:6",
+      "prompt": "WarpSearch returns 503 warming_up",
+      "selected": "warpsearch",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_trigger:6",
+      "prompt": "plan a search engine cutover with rollback",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_not_trigger:3",
+      "prompt": "migrate from Algolia to Typesense",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_trigger:4",
+      "prompt": "use WarpSearch as a hosted Elasticsearch replacement",
+      "selected": "warpsearch",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_trigger:7",
+      "prompt": "Ctrl+K search for docs",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_not_trigger:0",
+      "prompt": "add search to a new app",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_trigger:5",
+      "prompt": "hybrid search in Elasticsearch",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_not_trigger:0",
+      "prompt": "add search over the orders table in my app",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_trigger:6",
+      "prompt": "our site search returns bad results",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_not_trigger:2",
+      "prompt": "migrate our Solr cluster to OpenSearch",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_not_trigger:2",
+      "prompt": "fine-tune an embedding model",
+      "selected": null,
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_trigger:4",
+      "prompt": "add semantic search alongside BM25",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_not_trigger:4",
+      "prompt": "write a binary search function in Go",
+      "selected": null,
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_trigger:2",
+      "prompt": "search doesn't match plurals",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_trigger:1",
+      "prompt": "connect to the WarpSearch MCP server",
+      "selected": "warpsearch",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_not_trigger:3",
+      "prompt": "upgrade React from 17 to 18",
+      "selected": null,
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_trigger:1",
+      "prompt": "vector search misses exact product codes",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_not_trigger:0",
+      "prompt": "add a basic search bar over a SQLite table",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_trigger:0",
+      "prompt": "migrate from Elasticsearch to OpenSearch",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_not_trigger:3",
+      "prompt": "improve our website's Google SEO ranking",
+      "selected": "seo-audit",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_trigger:1",
+      "prompt": "move off Solr",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_trigger:5",
+      "prompt": "query WarpSearch with SQL",
+      "selected": "warpsearch",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_not_trigger:0",
+      "prompt": "how do I add a GIN index to Postgres",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_not_trigger:4",
+      "prompt": "migrate from Elasticsearch to OpenSearch",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_not_trigger:1",
+      "prompt": "crawl our marketing website and add a search box",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_trigger:3",
+      "prompt": "improve RAG retrieval quality",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_not_trigger:2",
+      "prompt": "build a chatbot that answers from our docs with embeddings",
+      "selected": "hybrid-search",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_trigger:7",
+      "prompt": "point our Solr client at WarpSearch",
+      "selected": "warpsearch",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_trigger:4",
+      "prompt": "rank search results by relevance in my API",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_trigger:4",
+      "prompt": "search for my Astro blog",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_trigger:2",
+      "prompt": "replace Google Custom Search on our site",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_not_trigger:1",
+      "prompt": "migrate our Postgres database to MySQL",
+      "selected": null,
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_trigger:7",
+      "prompt": "translate eDisMax to Elasticsearch DSL",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_trigger:6",
+      "prompt": "add full-text search to SQLite",
+      "selected": "full-text-search",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_not_trigger:3",
+      "prompt": "optimize this slow Postgres JOIN",
+      "selected": "postgres-tuning",
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_not_trigger:2",
+      "prompt": "tune BM25 field boosts in our current Elasticsearch",
+      "selected": null,
+      "pass": true
+    },
+    {
+      "id": "search-engine-migration:should_trigger:2",
+      "prompt": "replace Algolia with Meilisearch",
+      "selected": "search-engine-migration",
+      "pass": true
+    },
+    {
+      "id": "hybrid-search:should_not_trigger:4",
+      "prompt": "set up a vector database backup",
+      "selected": null,
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_not_trigger:3",
+      "prompt": "write a Python web scraper",
+      "selected": "web-scraping",
+      "pass": true
+    },
+    {
+      "id": "site-search:should_trigger:1",
+      "prompt": "add search to our Docusaurus docs",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_not_trigger:1",
+      "prompt": "set up Elasticsearch on Kubernetes",
+      "selected": null,
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_not_trigger:4",
+      "prompt": "explain BM25",
+      "selected": null,
+      "pass": true
+    },
+    {
+      "id": "site-search:should_trigger:0",
+      "prompt": "add search to my website",
+      "selected": "site-search",
+      "pass": true
+    },
+    {
+      "id": "warpsearch:should_trigger:0",
+      "prompt": "set up WarpSearch",
+      "selected": "warpsearch",
+      "pass": true
+    },
+    {
+      "id": "full-text-search:should_trigger:1",
+      "prompt": "LIKE '%term%' queries are too slow, how do I add proper search",
+      "selected": "full-text-search",
+      "pass": true
+    }
+  ],
+  "review_notes": [
+    "Literal rubric scores: 69/72 with plugin, 54/72 without.",
+    "WarpSearch bulk response intentionally used byte-bounded smaller batches, missing the numeric batch-size rubric.",
+    "Migration case 3 used multi_match phrase rather than the rubric-required per-field match_phrase.",
+    "Full-text case 2 omitted the explicit ts_rank versus BM25/IDF distinction.",
+    "No full semantic or live-engine validation of generated responses; the bulk response itself notes uncertainty about an empty final commit."
+  ]
+}

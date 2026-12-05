@@ -105,7 +105,7 @@ positions most.
 ## Runner
 
 ```python
-import json, statistics, sys
+import json, statistics
 
 def run(source, target, queries_path, judgments_path=None, out_path="parity.jsonl"):
     queries = [json.loads(l) for l in open(queries_path)]
@@ -161,17 +161,13 @@ def report(rows):
     for r in sorted(ok, key=lambda r: r["rbo10"])[:20]:
         print(f"  {r['rbo10']:.2f}  {r['qid']}  {r['text'][:60]}")
 
-if __name__ == "__main__":
-    import os
-    src = ElasticLike(os.environ["SRC_URL"], os.environ["SRC_INDEX"],
-                      headers={"Authorization": os.environ.get("SRC_AUTH", "")})
-    tgt = ElasticLike(os.environ["TGT_URL"], os.environ["TGT_INDEX"],
-                      headers={"Authorization": os.environ.get("TGT_AUTH", "")})
-    run(src, tgt, sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
 ```
 
-Read credentials from the environment, and don't commit them. The query set and the parity
-report can be committed, unless the queries contain personal data.
+Call `run(src, tgt, queries_path, judgments_path)` with adapters configured by the calling
+application for the approved source and target. Provision dedicated credentials through the
+application's secret store; this example does not load credentials from the machine.
+Never commit credentials. The query set and parity report can be committed unless the queries
+contain personal data.
 
 ## Building judgments cheaply
 

@@ -14,7 +14,7 @@ import random
 import subprocess
 import tempfile
 
-from validate_skills import ROOT, frontmatter
+from validate_skills import ROOT, PLUGIN_REL, frontmatter
 
 
 def invoke(prompt, directory, installed):
@@ -26,7 +26,7 @@ def invoke(prompt, directory, installed):
         "--settings", '{"autoMemoryEnabled":false,"syncClaudeAiSkills":false,"syncClaudeAiPlugins":false}',
     ]
     if installed:
-        command += ["--plugin-dir", str(ROOT), "--add-dir", str(ROOT / "skills")]
+        command += ["--plugin-dir", str(ROOT / PLUGIN_REL), "--add-dir", str(ROOT / PLUGIN_REL / "skills")]
     else:
         command += ["--disable-slash-commands"]
     result = subprocess.run(command, input=prompt, text=True, cwd=directory,
@@ -50,7 +50,8 @@ def main():
     if output.is_relative_to(ROOT):
         parser.error("output must be outside the plugin")
     output.mkdir(parents=True, exist_ok=True)
-    inputs = [ROOT / ".claude-plugin/plugin.json", ROOT / ".mcp.json", Path(__file__).resolve()]
+    inputs = [Path(__file__).resolve()]
+    inputs += sorted(p for p in (ROOT / PLUGIN_REL).rglob("*") if p.is_file())
     inputs += sorted(p for p in (ROOT / "skills").rglob("*") if p.is_file())
     snapshot = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
     snapshot_path = output / "inputs.json"

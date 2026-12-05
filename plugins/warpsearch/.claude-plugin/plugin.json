@@ -2,7 +2,7 @@
   "name": "warpsearch",
   "displayName": "WarpSearch - Full-Text & Vector Search",
   "description": "Build full-text, vector and hybrid search for apps",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "WarpSearch",
     "url": "https://warpsearch.io"

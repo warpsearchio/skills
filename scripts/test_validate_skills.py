@@ -14,7 +14,7 @@ class BundleValidationTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
-        for name in validator.MANIFESTS + [".claude-plugin/icon.png"]:
+        for name in validator.MANIFESTS + [str(validator.PLUGIN_REL / ".claude-plugin/icon.png")]:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(validator.ROOT / name, target)
@@ -50,19 +50,19 @@ class BundleValidationTests(unittest.TestCase):
         self.assertIn("version must match", findings)
 
     def test_rejects_bearer_header_that_blocks_registration(self):
-        self.mutate(".claude-plugin/plugin.json", lambda d: d["mcpServers"]["warpsearch"].update(
+        self.mutate(validator.PLUGIN_MANIFEST, lambda d: d["mcpServers"]["warpsearch"].update(
             headers={"Authorization": "Bearer ${user_config.api_key}"}))
         self.assertIn("empty Bearer header", self.findings())
 
     def test_requires_secure_optional_key(self):
-        self.mutate(".claude-plugin/plugin.json", lambda d: d["userConfig"]["api_key"].update(
+        self.mutate(validator.PLUGIN_MANIFEST, lambda d: d["userConfig"]["api_key"].update(
             sensitive=False, required=True, default="example-key"))
         findings = self.findings()
         self.assertIn("sensitive string", findings)
         self.assertIn("optional and empty", findings)
 
     def test_rejects_icon_outside_bundle(self):
-        self.mutate(".claude-plugin/plugin.json", lambda d: d.update(icon="../outside.png"))
+        self.mutate(validator.PLUGIN_MANIFEST, lambda d: d.update(icon="../outside.png"))
         self.assertIn("inside the plugin", self.findings())
 
 

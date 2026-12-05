@@ -1,5 +1,68 @@
 # Eval results
 
+## 0.1.2 candidate (2026-12-05)
+
+### Directory packaging and validation
+
+- Claude distribution moved to `plugins/warpsearch`; the root marketplace points there.
+  The folder contains 29 files totaling 141,558 bytes. Development scripts, evals,
+  contributor instructions and other clients' manifests stay outside it.
+- `python3 scripts/validate_skills.py`: five source skills pass, and the distribution's
+  skill Markdown exactly matches the sources. Unexpected distribution files are rejected.
+- `python3 -m unittest discover -s scripts -p 'test_*.py'`: all ten tests pass, including
+  package drift, excluded files, symlinks, manifest identity and credential configuration.
+- Skill Creator's `quick_validate.py`: all four changed skills pass.
+- `claude plugin validate plugins/warpsearch --strict`: passes, discovers five skills and
+  one remote HTTP MCP connection, and reports no findings or advice.
+- `claude plugin validate . --strict`: the root marketplace passes.
+- Local bulk-helper checks use a mock HTTP client: the supplied client survives 413 splits,
+  503 retries, 207 partial retries, batching and final commit; the helper supplies no auth
+  header. This is not an authenticated service test.
+- Credential-reading examples were replaced with request bodies or caller-configured clients,
+  with explicit user approval to update the repository's example rule. Package installation
+  examples link to upstream instructions. Sensitive plugin `userConfig` remains unchanged.
+
+### Paired tasks and routing
+
+Ran all 20 task prompts both with and without the packaged plugin: 40 fresh responses using
+`claude-opus-5-5`, read-only tools, no MCP connections and no supplied credentials. Treatment
+prompts explicitly requested the relevant installed skill. There were no treatment permission
+denials. Separate grading sessions received shuffled responses and the criteria without
+with/without labels. These are literal rubric scores, not successful deployments.
+
+| Skill | Without skill | With skill |
+|---|---:|---:|
+| full-text-search | 14/16 | 15/16 |
+| hybrid-search | 14/14 | 14/14 |
+| search-engine-migration | 12/14 | 13/14 |
+| site-search | 12/13 | 13/13 |
+| warpsearch | 2/15 | 14/15 |
+| Total | 54/72 | 69/72 |
+
+All 65 blind routing prompts passed: each skill scored 8/8 positive and 5/5 negative prompts.
+Routing used the five descriptions and four distractors; this is one model/run, not a
+measurement of directory search placement.
+
+Reviewed treatment misses: full-text case 2 omitted the explicit `ts_rank` versus BM25/IDF
+comparison; migration case 3 used `multi_match` phrase instead of the rubric's per-field
+`match_phrase`; WarpSearch case 4 intentionally chose smaller, byte-bounded batches for
+large vectors instead of the rubric's 1,000–2,500 document range. The latter is a rubric
+mismatch, not evidence that smaller batches are wrong. Generated responses still need
+implementation review and live-engine checks; for example the bulk response explicitly
+leaves acceptance of an empty final commit unverified.
+
+[0.1.2-results.json](0.1.2-results.json) records input hashes, per-criterion scores and evidence,
+response hashes, and routing choices. Raw responses and grading records are retained locally
+at `/tmp/warpsearch-0.1.2-final-evals`. The earlier sandboxed attempt was stopped without
+responses; the completed run used the authenticated CLI outside the sandbox.
+
+### Remaining publication checks
+
+The portal has not revalidated this commit. Submit the `plugins/warpsearch` path and run
+Re-validate after pushing. Local checks do not run its security scan or establish directory
+approval. Existing OAuth, authenticated MCP and live-engine coverage gaps listed below remain;
+this packaging change does not resolve them. See [SUBMISSION.md](../SUBMISSION.md).
+
 ## 0.1.1 candidate (2026-12-05)
 
 ### Bundle validation

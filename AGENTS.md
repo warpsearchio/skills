@@ -19,7 +19,7 @@ This is a public repository of agent skills. Read this before changing a skill.
   the current release. Leave out unreleased features. Code for other engines must use current
   syntax and be tested against a real instance before release.
 - **Safety:** no `curl | sh`, no downloads, nothing that runs on install, no secrets. Examples
-  read keys from environment variables.
+  use credential-free requests or caller-configured clients, with secure setup guidance.
 - **No AI attribution** in commits, PRs or files: no co-author trailers and no "generated with" lines.
 
 ## Before a release

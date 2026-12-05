@@ -6,7 +6,7 @@ and the UI don't care which one you use.
 ## Section splitter (Python, works on rendered HTML)
 
 ```python
-# pip install beautifulsoup4
+# Requires Beautiful Soup; see setup guidance below.
 from bs4 import BeautifulSoup
 import re
 
@@ -86,7 +86,7 @@ the headings and the components the page actually shows.
 ## Crawler from sitemap.xml
 
 ```python
-# pip install requests beautifulsoup4
+# Requires Requests and Beautiful Soup; see setup guidance below.
 import requests, xml.etree.ElementTree as ET, time
 from urllib.robotparser import RobotFileParser
 
@@ -117,3 +117,9 @@ def crawl(base, since=None, delay=0.5):
 
 JavaScript-rendered pages (SPAs) return empty HTML to a plain fetch. Either pre-render them, or
 crawl with a headless browser (Playwright) at a low concurrency.
+
+## Dependency setup
+
+Use the upstream installation instructions for
+[Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/#installing-beautiful-soup)
+and [Requests](https://requests.readthedocs.io/en/latest/user/install/).

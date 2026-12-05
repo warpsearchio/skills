@@ -22,7 +22,7 @@
         "Uses the same filters and the real production query shape for both engines",
         "Computes overlap@10 and RBO per query",
         "Reports the worst queries for inspection",
-        "Reads credentials from environment variables"
+        "Keeps credentials out of source and uses caller-configured clients or an application secret store"
       ]
     },
     {

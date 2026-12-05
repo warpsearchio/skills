@@ -1,6 +1,7 @@
 # REST API cheat sheet
 
-Base: `https://api.warpsearch.io`. Every call needs `Authorization: Bearer $WARPSEARCH_API_KEY`.
+Base: `https://api.warpsearch.io`. REST calls require an authenticated HTTP client; configure
+it using the dedicated application key as described in `signup-and-keys.md`.
 The OpenAPI 3.1 description is at `https://warpsearch.io/openapi.yaml`.
 
 ## Collections
@@ -35,42 +36,44 @@ with `errors: [{index, id, code, message}]`; codes include `unknown_field` and
 
 ## Bulk loader (Python, needs only `requests`)
 
+Pass a `requests.Session` already configured by the calling application for this endpoint.
+This helper handles batching and retries; it does not load or set credentials.
+
 ```python
-import json, os, time, requests
+import json, time
 
 API = "https://api.warpsearch.io/v1"
-KEY = os.environ["WARPSEARCH_API_KEY"]
-H = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/x-ndjson"}
+H = {"Content-Type": "application/x-ndjson"}
 
-def post(collection, docs, commit=False, attempt=0):
+def post(client, collection, docs, commit=False, attempt=0):
     body = "\n".join(json.dumps(d, ensure_ascii=False) for d in docs) + "\n"
-    r = requests.post(f"{API}/collections/{collection}/documents",
+    r = client.post(f"{API}/collections/{collection}/documents",
                       params={"commit": "true"} if commit else None,
                       data=body.encode(), headers=H, timeout=120)
     if r.status_code in (429, 503) and attempt < 8:            # rate limited / warming up
         time.sleep(float(r.headers.get("Retry-After", 2 ** attempt)))
-        return post(collection, docs, commit, attempt + 1)
+        return post(client, collection, docs, commit, attempt + 1)
     if r.status_code == 413 and len(docs) > 1:                  # batch too large: split it
         mid = len(docs) // 2
-        return post(collection, docs[:mid]) + post(collection, docs[mid:], commit)
+        return post(client, collection, docs[:mid]) + post(client, collection, docs[mid:], commit)
     if r.status_code == 207:                                    # retry only the failures
         failed_ids = {e["id"] for e in r.json().get("errors", [])}
         retry = [d for d in docs if d["id"] in failed_ids]
         if attempt < 3:
-            return post(collection, retry, commit, attempt + 1)
+            return post(client, collection, retry, commit, attempt + 1)
         return [e for e in r.json()["errors"]]
     if r.status_code == 400:
         return r.json().get("errors", [r.json()])
     r.raise_for_status()
     return []
 
-def load(collection, docs_iter, batch=2000):
+def load(client, collection, docs_iter, batch=2000):
     batch_docs, failures = [], []
     for d in docs_iter:
         batch_docs.append(d)
         if len(batch_docs) == batch:
-            failures += post(collection, batch_docs); batch_docs = []
-    failures += post(collection, batch_docs, commit=True)        # commit once, at the end
+            failures += post(client, collection, batch_docs); batch_docs = []
+    failures += post(client, collection, batch_docs, commit=True) # commit once, at the end
     return failures
 ```
 

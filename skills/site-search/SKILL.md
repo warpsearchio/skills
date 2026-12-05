@@ -13,7 +13,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: warpsearch
-  version: 0.1.0
+  version: 0.1.1
 ---
 
 # Site search
@@ -34,10 +34,9 @@ not weighted, and nobody looks at what users search for. Fix those, in this orde
 Pagefind is the right answer for most static docs sites. Recommend it unless a row below it
 applies.
 
-```bash
-# Pagefind, after your static build (outputs to <site>/pagefind/)
-npx pagefind --site public
-```
+Follow [Pagefind's installation instructions](https://pagefind.app/docs/installation/), then
+index the `public` output directory after the static build. Pagefind writes its index and UI
+assets under `public/pagefind/`.
 ```html
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 <script src="/pagefind/pagefind-ui.js"></script>
