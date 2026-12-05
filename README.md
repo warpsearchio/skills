@@ -58,6 +58,10 @@ npx skills add warpsearchio/skills --skill hybrid-search
 
 Gemini CLI: `gemini extensions install https://github.com/warpsearchio/skills`
 
+Kiro: [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=warpsearch&config=%7B%22url%22%3A%22https%3A//api.warpsearch.io/mcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7BWARPSEARCH_API_KEY%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+Set `WARPSEARCH_API_KEY` in your environment and approve it when Kiro asks; without a key, the
+server offers only the registration tools.
+
 ## Connect your account
 
 In Claude Code, enter an existing API key in the plugin's **WarpSearch API key** configuration
